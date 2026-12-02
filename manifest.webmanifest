@@ -1,0 +1,17 @@
+{
+  "name": "Merchandise Custom",
+  "short_name": "Merchandise Custom",
+  "description": "Solusi merchandise custom berkualitas untuk kebutuhan perusahaan, seminar, event, komunitas, dan promosi.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFF9F7",
+  "theme_color": "#C96F91",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Lightweight Reveal & Hover Animations
+   Respects prefers-reduced-motion & preserves Core Web Vitals
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in {
+  animation: fadeInSoft 0.6s ease both;
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .fade-in,
+  .card,
+  .btn,
+  .category-card__media img,
+  .product-card__media img,
+  .collection-card__media img,
+  .blog-card__media img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
