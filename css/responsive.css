@@ -95,15 +95,15 @@
   }
 
   .hero--video {
-    min-height: 440px;
-    padding: 56px 0 68px;
+    min-height: 500px;
+    padding: calc(var(--header-height) + 32px) 0 60px;
   }
 
   .hero-video-overlay {
     background: linear-gradient(
       180deg,
-      rgba(255, 249, 247, 0.88) 0%,
-      rgba(248, 221, 232, 0.84) 100%
+      rgba(43, 24, 29, 0.72) 0%,
+      rgba(107, 29, 47, 0.65) 100%
     );
   }
 

@@ -4,29 +4,29 @@
    ========================================================================== */
 
 :root {
-  --primary: #F8DDE8;
-  --secondary: #F4C6D7;
-  --accent: #E9A8C0;
-  --accent-dark: #C96F91;
-  --accent-hover: #B65B7E;
+  --primary: #F5E9E2;
+  --secondary: #EAD6CC;
+  --accent: #8C2D40;
+  --accent-dark: #6B1D2F;
+  --accent-hover: #521322;
 
   --white: #FFFFFF;
-  --cream: #FFF9F7;
-  --light-gray: #F5F3F4;
+  --cream: #FAF5F0;
+  --light-gray: #F3ECE7;
 
-  --text-dark: #39313A;
-  --text-gray: #6E646D;
-  --text-muted: #817680;
+  --text-dark: #2B181D;
+  --text-gray: #5F4A50;
+  --text-muted: #7A6369;
 
-  --border: #F0DCE5;
+  --border: #E6D5CE;
 
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 28px;
   --radius-full: 999px;
 
-  --shadow: 0 8px 30px rgba(201, 111, 145, 0.10);
-  --shadow-hover: 0 14px 36px rgba(201, 111, 145, 0.16);
+  --shadow: 0 8px 30px rgba(107, 29, 47, 0.10);
+  --shadow-hover: 0 14px 36px rgba(107, 29, 47, 0.16);
   --transition: 0.3s ease;
 
   --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -291,12 +291,45 @@ p {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(250, 245, 240, 0.96);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   height: var(--header-height);
   display: flex;
   align-items: center;
+}
+
+/* Transparent overlay navbar on Home so Hero Video extends behind navbar */
+body.page-home .site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(43, 24, 29, 0.22);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(250, 245, 240, 0.18);
+}
+
+body.page-home .site-header .brand-logo,
+body.page-home .site-header .nav-link {
+  color: var(--cream);
+}
+
+body.page-home .site-header .brand-logo__sub {
+  color: var(--primary);
+}
+
+body.page-home .site-header .nav-link:hover,
+body.page-home .site-header .nav-link.active,
+body.page-home .site-header .nav-link[aria-current="page"] {
+  background-color: rgba(250, 245, 240, 0.18);
+  color: var(--white);
+}
+
+body.page-home .site-header .menu-toggle {
+  background-color: rgba(250, 245, 240, 0.16);
+  border-color: rgba(250, 245, 240, 0.35);
+  color: var(--white);
 }
 
 .header-inner {
@@ -465,12 +498,12 @@ p {
 }
 
 .hero--video {
-  min-height: clamp(460px, 74vh, 620px);
+  min-height: clamp(540px, 86vh, 720px);
   display: flex;
   align-items: center;
-  padding: 72px 0;
+  padding: calc(var(--header-height) + 44px) 0 64px;
   overflow: hidden;
-  background-color: #39313A;
+  background-color: #2B181D;
 }
 
 .hero-bg-video {
@@ -488,10 +521,10 @@ p {
   inset: 0;
   z-index: 1;
   background: linear-gradient(
-    102deg,
-    rgba(255, 249, 247, 0.92) 0%,
-    rgba(248, 221, 232, 0.82) 44%,
-    rgba(201, 111, 145, 0.22) 100%
+    105deg,
+    rgba(43, 24, 29, 0.80) 0%,
+    rgba(107, 29, 47, 0.56) 48%,
+    rgba(43, 24, 29, 0.24) 100%
   );
 }
 
@@ -501,7 +534,15 @@ p {
 }
 
 .hero--video .hero-content {
-  max-width: 580px;
+  max-width: 590px;
+}
+
+.hero--video .eyebrow {
+  color: var(--primary);
+}
+
+.hero--video h1 {
+  color: var(--cream);
 }
 
 .hero-content h1 {
@@ -510,17 +551,35 @@ p {
 
 .hero-description {
   font-size: 1.06rem;
-  color: #4E434D;
+  color: #5F4A50;
   margin-bottom: 28px;
   max-width: 540px;
 }
 
+.hero--video .hero-description {
+  color: rgba(250, 245, 240, 0.90);
+}
+
+.hero--video .btn-primary {
+  background-color: var(--cream);
+  color: var(--accent-dark);
+  border-color: var(--cream);
+}
+
+.hero--video .btn-primary:hover {
+  background-color: var(--white);
+  border-color: var(--white);
+}
+
 .hero--video .btn-secondary {
-  background-color: rgba(255, 255, 255, 0.88);
+  background-color: rgba(43, 24, 29, 0.35);
+  color: var(--cream);
+  border-color: rgba(250, 245, 240, 0.72);
 }
 
 .hero--video .btn-secondary:hover {
-  background-color: var(--white);
+  background-color: rgba(107, 29, 47, 0.75);
+  border-color: var(--cream);
 }
 
 .hero-video-toggle {
