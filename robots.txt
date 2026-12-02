@@ -2,7 +2,7 @@
 # robots.txt — Merchandise Custom
 # Kebijakan akses eksplisit & sesuai standar RFC 9309 untuk Google, Bing,
 # serta crawler mesin pencari & sistem AI (SEO, AEO, dan GEO).
-# Catatan: Ganti "domainanda.com" dengan domain HTTPS resmi Anda saat publikasi.
+# Catatan: Ganti "merchandisecustom-flame.vercel.app" dengan domain HTTPS resmi Anda saat publikasi.
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -82,4 +82,4 @@ Allow: /artikel/
 # ------------------------------------------------------------------------------
 # 4. XML Sitemap Kanonik
 # ------------------------------------------------------------------------------
-Sitemap: https://domainanda.com/sitemap.xml
+Sitemap: https://merchandisecustom-flame.vercel.app/sitemap.xml
