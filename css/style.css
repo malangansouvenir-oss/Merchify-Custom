@@ -57,7 +57,7 @@ body {
   line-height: 1.7;
   color: var(--text-dark);
   background-color: var(--cream);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -299,34 +299,40 @@ p {
   align-items: center;
 }
 
-/* Transparent overlay navbar on Home so Hero Video extends behind navbar */
+/* Fixed overlay navbar on Home: transparent over Hero video, solid Cream when scrolled */
 body.page-home .site-header {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
   background-color: rgba(43, 24, 29, 0.22);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(250, 245, 240, 0.18);
+  transition: background-color var(--transition), border-color var(--transition);
 }
 
-body.page-home .site-header .brand-logo,
-body.page-home .site-header .nav-link {
+body.page-home .site-header.is-scrolled {
+  background-color: rgba(250, 245, 240, 0.96);
+  border-bottom: 1px solid var(--border);
+}
+
+body.page-home .site-header:not(.is-scrolled) .brand-logo,
+body.page-home .site-header:not(.is-scrolled) .nav-link {
   color: var(--cream);
 }
 
-body.page-home .site-header .brand-logo__sub {
+body.page-home .site-header:not(.is-scrolled) .brand-logo__sub {
   color: var(--primary);
 }
 
-body.page-home .site-header .nav-link:hover,
-body.page-home .site-header .nav-link.active,
-body.page-home .site-header .nav-link[aria-current="page"] {
+body.page-home .site-header:not(.is-scrolled) .nav-link:hover,
+body.page-home .site-header:not(.is-scrolled) .nav-link.active,
+body.page-home .site-header:not(.is-scrolled) .nav-link[aria-current="page"] {
   background-color: rgba(250, 245, 240, 0.18);
   color: var(--white);
 }
 
-body.page-home .site-header .menu-toggle {
+body.page-home .site-header:not(.is-scrolled) .menu-toggle {
   background-color: rgba(250, 245, 240, 0.16);
   border-color: rgba(250, 245, 240, 0.35);
   color: var(--white);
@@ -823,17 +829,17 @@ body.page-home .site-header .menu-toggle {
   gap: 10px;
 }
 
-/* Product Cards */
+/* Product Cards (Compact & Clean) */
 .product-card {
-  padding: 18px;
+  padding: 14px;
 }
 
 .product-card__media {
   overflow: hidden;
   border-radius: 12px;
   background-color: var(--cream);
-  aspect-ratio: 1 / 1;
-  margin-bottom: 16px;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 12px;
 }
 
 .product-card__media img {
@@ -850,18 +856,18 @@ body.page-home .site-header .menu-toggle {
 .badge {
   display: inline-block;
   align-self: flex-start;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--accent-dark);
   background-color: var(--primary);
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: var(--radius-full);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .product-card h3 {
-  font-size: 1.16rem;
-  margin-bottom: 8px;
+  font-size: 1.06rem;
+  margin-bottom: 6px;
 }
 
 .product-card h3 a:hover {
@@ -869,17 +875,14 @@ body.page-home .site-header .menu-toggle {
 }
 
 .product-card__desc {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
   margin-bottom: 14px;
   flex-grow: 1;
-}
-
-.product-card__meta {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .product-card__actions {
@@ -1033,27 +1036,44 @@ body.page-home .site-header .menu-toggle {
 .faq-item {
   background-color: var(--white);
   border: 1px solid var(--border);
+  border-left: 4px solid var(--secondary);
   border-radius: var(--radius-md);
-  box-shadow: 0 4px 18px rgba(201, 111, 145, 0.06);
+  box-shadow: 0 4px 16px rgba(107, 29, 47, 0.05);
   overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.faq-item.is-open {
+  border-color: var(--accent);
+  border-left-color: var(--accent-dark);
+  box-shadow: var(--shadow);
 }
 
 .faq-question {
   width: 100%;
   background: transparent;
   border: none;
-  padding: 20px 24px;
+  padding: 18px 22px;
   text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.faq-question:hover {
+  background-color: var(--cream);
+}
+
+.faq-item.is-open .faq-question {
+  background-color: var(--primary);
 }
 
 .faq-question h3 {
   font-family: var(--font-heading);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 600;
   color: var(--text-dark);
 }
@@ -1077,11 +1097,11 @@ body.page-home .site-header .menu-toggle {
 }
 
 .faq-answer {
-  padding: 0 24px 22px;
+  padding: 16px 22px 20px;
   color: var(--text-gray);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   border-top: 1px solid var(--border);
-  padding-top: 16px;
+  background-color: var(--white);
 }
 
 .faq-item:not(.is-open) .faq-answer {

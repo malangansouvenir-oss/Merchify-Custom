@@ -16,6 +16,16 @@ function contactWhatsApp(productName = "") {
 window.contactWhatsApp = contactWhatsApp;
 
 document.addEventListener("DOMContentLoaded", () => {
+  // 0. Sticky Header Scroll State on Home Page
+  const siteHeader = document.querySelector(".site-header");
+  if (siteHeader && document.body.classList.contains("page-home")) {
+    const syncHeaderScroll = () => {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 40);
+    };
+    syncHeaderScroll();
+    window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+  }
+
   // 1. Mobile Navigation Drawer
   const menuToggle = document.querySelector("[data-menu-toggle]");
   const mobileNav = document.querySelector("[data-mobile-nav]");
