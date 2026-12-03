@@ -120,3 +120,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
+
+// Single-open FAQ accordion
+document.querySelectorAll('.faq-list details, details.faq-item').forEach((el) => {
+  el.addEventListener('toggle', () => {
+    if (!el.open) return;
+    const parent = el.closest('.faq-list') || el.parentElement;
+    if (!parent) return;
+    parent.querySelectorAll('details[open]').forEach((other) => {
+      if (other !== el) other.open = false;
+    });
+  });
+});
