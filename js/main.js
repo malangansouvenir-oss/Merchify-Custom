@@ -132,3 +132,76 @@ document.querySelectorAll('.faq-list details, details.faq-item').forEach((el) =>
     });
   });
 });
+
+// Exclusive Single-Open FAQ Accordion with smooth height & opacity animation
+(() => {
+  document.querySelectorAll('.faq-list').forEach((group) => {
+    const items = Array.from(group.querySelectorAll('details.faq-item'));
+    let activeIndex = -1;
+
+    const closeItem = (item) => {
+      const answer = item.querySelector('.faq-answer');
+      const summary = item.querySelector('summary');
+      if (item._faqTimer) {
+        clearTimeout(item._faqTimer);
+        item._faqTimer = null;
+      }
+      if (summary) summary.setAttribute('aria-expanded', 'false');
+      if (answer) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        requestAnimationFrame(() => {
+          answer.style.maxHeight = '0px';
+          answer.style.opacity = '0';
+        });
+        item._faqTimer = setTimeout(() => {
+          item.removeAttribute('open');
+          item._faqTimer = null;
+        }, 320);
+      } else {
+        item.removeAttribute('open');
+      }
+    };
+
+    const openItem = (item) => {
+      const answer = item.querySelector('.faq-answer');
+      const summary = item.querySelector('summary');
+      if (item._faqTimer) {
+        clearTimeout(item._faqTimer);
+        item._faqTimer = null;
+      }
+      item.setAttribute('open', '');
+      if (summary) summary.setAttribute('aria-expanded', 'true');
+      if (answer) {
+        answer.style.maxHeight = '0px';
+        answer.style.opacity = '0';
+        requestAnimationFrame(() => {
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          answer.style.opacity = '1';
+        });
+      }
+    };
+
+    items.forEach((item, idx) => {
+      const summary = item.querySelector('summary');
+      if (!summary) return;
+      summary.setAttribute('aria-expanded', 'false');
+      item.removeAttribute('open');
+
+      summary.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (activeIndex === idx) {
+          closeItem(item);
+          activeIndex = -1;
+        } else {
+          items.forEach((other, oIdx) => {
+            if (oIdx !== idx && (other.hasAttribute('open') || activeIndex === oIdx)) {
+              closeItem(other);
+            }
+          });
+          openItem(item);
+          activeIndex = idx;
+        }
+      });
+    });
+  });
+})();

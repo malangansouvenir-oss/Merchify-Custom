@@ -188,3 +188,14 @@ document.addEventListener("DOMContentLoaded", () => {
   updateFilterPills();
   applyFilters();
 });
+
+// Sync category dropdown with filter pills
+(() => {
+  const catSelect = document.getElementById('catalog-category-select');
+  if (!catSelect) return;
+  catSelect.addEventListener('change', () => {
+    const val = catSelect.value;
+    const pill = document.querySelector(`[data-category-filter="${val}"]`) || document.querySelector('[data-category-filter="Semua"]');
+    if (pill) pill.click();
+  });
+})();

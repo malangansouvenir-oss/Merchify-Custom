@@ -184,10 +184,10 @@
 
       <nav class="nav-desktop" aria-label="Navigasi utama">
         <a class="nav-link" href="/">Beranda</a>
+          <a class="nav-link" href="/tentang">Tentang</a>
           <a class="nav-link" href="/catalog">Catalog</a>
-          <a class="nav-link active" href="/blog" aria-current="page">Blog</a>
           <a class="nav-link" href="/koleksi">Koleksi</a>
-          <a class="nav-link" href="/penulis">Penulis</a>
+          <a class="nav-link active" href="/blog" aria-current="page">Blog</a>
           <a class="nav-link" href="/contact">Contact</a>
       </nav>
 
@@ -200,10 +200,10 @@
 
     <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi seluler" data-mobile-nav>
       <a class="nav-link" href="/">Beranda</a>
+        <a class="nav-link" href="/tentang">Tentang</a>
         <a class="nav-link" href="/catalog">Catalog</a>
-        <a class="nav-link active" href="/blog" aria-current="page">Blog</a>
         <a class="nav-link" href="/koleksi">Koleksi</a>
-        <a class="nav-link" href="/penulis">Penulis</a>
+        <a class="nav-link active" href="/blog" aria-current="page">Blog</a>
         <a class="nav-link" href="/contact">Contact</a>
     </nav>
   </header>
@@ -237,8 +237,11 @@
               </div>
             </header>
 
-            <nav class="toc-box" aria-label="Daftar isi artikel">
-              <h2>Daftar Isi</h2>
+            <nav class="toc-box" aria-label="Daftar isi artikel" style="background:#fff;border:1px solid var(--border-color,#e6dcd2);border-left:4px solid var(--accent-dark,#5c1a24);border-radius:14px;padding:20px 24px;">
+              <h2 style="display:flex;align-items:center;gap:8px;margin-top:0;font-size:1.15rem;color:var(--accent-dark,#5c1a24);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>Daftar Isi</span>
+              </h2>
               <ol>
                 <li><a href="#kriteria">Bagaimana Kriteria Memilih Seminar Kit yang Tepat?</a></li>
                 <li><a href="#daftar-ide">15 Ide Merchandise Custom untuk Seminar</a></li>
@@ -325,16 +328,28 @@
           <aside class="article-sidebar">
             <div class="sidebar-card">
               <h2>Tentang Penerbit</h2>
-              <p style="font-size:0.9rem;margin-bottom:10px;">Disusun oleh <strong>Shiren Marsya Leonata</strong> dan diterbitkan oleh <strong>Merchandise Custom</strong> sebagai referensi edukasi pemesanan suvenir dan branding acara.</p>
-              <p class="caption">Kontak resmi: <a href="https://wa.me/6282131087971?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20merchandise%20custom.%20Bisa%20mendapatkan%20informasi%20produk%20dan%20harga%3F" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;">+6282131087971</a></p>
+              <p style="font-size:0.9rem;margin-bottom:14px;">Disusun oleh <strong>Shiren Marsya Leonata</strong> dan diterbitkan oleh <strong>Merchandise Custom</strong> sebagai referensi edukasi pemesanan suvenir dan branding acara.</p>
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="https://wa.me/6282131087971?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20merchandise%20custom.%20Bisa%20mendapatkan%20informasi%20produk%20dan%20harga%3F" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>Chat Sekarang</span>
+              </a>
             </div>
 
             <div class="sidebar-card">
               <h2>Artikel Terkait</h2>
-              <div class="sidebar-links">
-                <a href="jasa-merchandise-custom-malang.html">Jasa Merchandise Custom Malang untuk Perusahaan, Seminar, Kampus, dan Komunitas</a>
-                <a href="seminar-kit-custom-malang.html">Seminar Kit Custom Malang untuk Kebutuhan Seminar, Workshop, dan Acara Kampus</a>
-                <a href="tumbler-tote-bag-custom-malang.html">Jasa Merchandise Custom Malang untuk Tumbler dan Tote Bag Perusahaan</a>
+              <div class="sidebar-links" style="display:grid;gap:12px;">
+                <a href="/artikel/jasa-merchandise-custom-malang" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+                  <img src="../assets/images/hero-merchandise.jpg" alt="Pilihan produk jasa merchandise custom Malang untuk perusahaan dan acara" width="64" height="44" loading="lazy" style="width:64px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;">
+                  <span style="font-size:0.88rem;line-height:1.35;">Jasa Merchandise Custom Malang untuk Perusahaan, Seminar, Kampus, dan Komunitas</span>
+                </a>
+                <a href="/artikel/seminar-kit-custom-malang" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+                  <img src="../assets/images/seminar-kit.jpg" alt="Contoh isi seminar kit custom berupa tote bag notebook dan pulpen" width="64" height="44" loading="lazy" style="width:64px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;">
+                  <span style="font-size:0.88rem;line-height:1.35;">Seminar Kit Custom Malang untuk Kebutuhan Seminar, Workshop, dan Acara Kampus</span>
+                </a>
+                <a href="/artikel/tumbler-tote-bag-custom-malang" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+                  <img src="../assets/images/branding-kit.jpg" alt="Tumbler dan tote bag custom dengan identitas brand perusahaan" width="64" height="44" loading="lazy" style="width:64px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;">
+                  <span style="font-size:0.88rem;line-height:1.35;">Jasa Merchandise Custom Malang untuk Tumbler dan Tote Bag Perusahaan</span>
+                </a>
               </div>
             </div>
 
@@ -356,8 +371,8 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="brand-logo">
-            <span class="brand-logo__mark">
-              <img src="../assets/icons/logo-mc.png" alt="Logo Merchandise Custom" width="64" height="64" style="width:64px;height:64px;object-fit:contain;border-radius:10px;">
+            <span class="brand-logo__mark" style="background:#fff;padding:6px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;">
+              <img src="../assets/icons/logo-mc.png" alt="Logo Merchandise Custom" width="56" height="56" style="width:56px;height:56px;object-fit:contain;display:block;">
             </span>
             <span class="brand-logo__wordmark">
               <span class="brand-logo__title">Merchandise</span>
@@ -371,9 +386,10 @@
           <h3>Navigasi</h3>
           <ul class="footer-links">
             <li><a href="/">Beranda</a></li>
+            <li><a href="/tentang">Tentang</a></li>
             <li><a href="/catalog">Catalog</a></li>
-            <li><a href="/blog">Blog</a></li>
             <li><a href="/koleksi">Koleksi</a></li>
+            <li><a href="/blog">Blog</a></li>
             <li><a href="/penulis">Penulis</a></li>
             <li><a href="/contact">Contact</a></li>
           </ul>
@@ -392,14 +408,14 @@
         </div>
 
         <div class="footer-col">
-          <h3>Kontak &amp; Instagram</h3>
-          <p class="footer-contact-text">Konsultasi produk, desain, dan penawaran melalui WhatsApp resmi kami:<br><strong>+6282131087971</strong></p>
+          <h3>Kontak &amp; Media Sosial</h3>
+          <p class="footer-contact-text">Konsultasi produk, desain, dan penawaran langsung melalui WhatsApp resmi kami.</p>
           <a class="btn btn-white btn-sm" href="https://wa.me/6282131087971?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20merchandise%20custom.%20Bisa%20mendapatkan%20informasi%20produk%20dan%20harga%3F" target="_blank" rel="noopener noreferrer" data-wa-product="">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             <span>Chat WhatsApp</span>
           </a>
 
-          <p class="footer-social-title">Instagram Resmi</p>
+          <p class="footer-social-title">Media Sosial Resmi</p>
           <ul class="footer-social-list">
             <li>
               <a class="footer-social-link" href="https://www.instagram.com/sakasouvenir.id/" target="_blank" rel="noopener noreferrer">
@@ -408,15 +424,21 @@
               </a>
             </li>
             <li>
-              <a class="footer-social-link" href="https://www.instagram.com/sakadigipro/" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-                <span>@sakadigipro</span>
-              </a>
-            </li>
-            <li>
               <a class="footer-social-link" href="https://www.instagram.com/sakasouvenirmlg/" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
                 <span>@sakasouvenirmlg</span>
+              </a>
+            </li>
+            <li>
+              <a class="footer-social-link" href="https://www.tiktok.com/@sakasouvenir.id" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z"/></svg>
+                <span>TikTok @sakasouvenir.id</span>
+              </a>
+            </li>
+            <li>
+              <a class="footer-social-link" href="https://www.tiktok.com/@sakasouvenirmlg" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z"/></svg>
+                <span>TikTok @sakasouvenirmlg</span>
               </a>
             </li>
           </ul>
@@ -424,9 +446,14 @@
       </div>
 
       <div class="footer-bottom">
-        <!-- [GEO] Identitas Penerbit & Tanggal Pembaruan Konten -->
-        <p>&copy; 2026 Merchandise Custom. Diterbitkan oleh Merchandise Custom · Pembaruan konten: <time datetime="2026-12-02">2 Desember 2026</time>.</p>
-        <p><a href="/penulis" style="text-decoration:underline;color:#F5E9E2;">Penulis</a> &middot; <a href="/kebijakan-privasi" style="text-decoration:underline;color:#F5E9E2;">Kebijakan Privasi</a> &middot; Konsultasi resmi: <a href="https://wa.me/6282131087971?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20merchandise%20custom.%20Bisa%20mendapatkan%20informasi%20produk%20dan%20harga%3F" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#F5E9E2;">WhatsApp +6282131087971</a></p>
+        <p>&copy; 2026 Merchandise Custom &middot; Bagian dari Saka Souvenir.</p>
+        <p>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=-7.9907933%2C112.6804731" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#F5E9E2;display:inline-flex;align-items:center;gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Saka Souvenir: Jl. Band. Palmerah, Cemorokandang, Kedungkandang, Kota Malang 65138</span>
+          </a>
+          &middot; <a href="/kebijakan-privasi" style="text-decoration:underline;color:#F5E9E2;">Kebijakan Privasi</a>
+        </p>
       </div>
     </div>
   </footer>
