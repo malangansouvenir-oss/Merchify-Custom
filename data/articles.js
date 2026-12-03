@@ -2,6 +2,49 @@
  * Data Artikel Blog & Panduan Merchandise Custom
  */
 window.MC_ARTICLES = [
+
+  {
+    "slug": "jasa-merchandise-custom-malang",
+    "title": "Jasa Merchandise Custom Malang untuk Perusahaan, Seminar, Kampus, dan Komunitas",
+    "category": "Panduan",
+    "date": "2026-12-03",
+    "readTime": "8 menit baca",
+    "author": "Shiren Marsya Leonata",
+    "image": "assets/images/hero-merchandise.jpg",
+    "excerpt": "Butuh jasa merchandise custom Malang untuk perusahaan, seminar, kampus, atau komunitas? Temukan pilihan produk, teknik custom, dan alur pemesanannya."
+  },
+  {
+    "slug": "seminar-kit-custom-malang",
+    "title": "Seminar Kit Custom Malang untuk Kebutuhan Seminar, Workshop, dan Acara Kampus",
+    "category": "Seminar",
+    "date": "2026-12-03",
+    "readTime": "7 menit baca",
+    "author": "Shiren Marsya Leonata",
+    "image": "assets/images/seminar-kit.jpg",
+    "excerpt": "Siapkan seminar kit custom Malang untuk seminar, workshop, dan acara kampus. Pelajari pilihan isi paket, kombinasi, dan alur pemesanannya."
+  },
+  {
+    "slug": "tumbler-tote-bag-custom-malang",
+    "title": "Jasa Merchandise Custom Malang untuk Tumbler dan Tote Bag Perusahaan",
+    "category": "Branding",
+    "date": "2026-12-03",
+    "readTime": "7 menit baca",
+    "author": "Shiren Marsya Leonata",
+    "image": "assets/images/branding-kit.jpg",
+    "excerpt": "Cari jasa merchandise custom Malang untuk tumbler dan tote bag perusahaan? Pelajari keunggulan, perbedaan fungsi, teknik cetak, dan alur pemesanannya."
+  },
+  {
+    "slug": "souvenir-perusahaan-custom-malang",
+    "title": "Jasa Merchandise Custom Malang untuk Souvenir Perusahaan dan Corporate Gift",
+    "category": "Corporate",
+    "date": "2026-12-03",
+    "readTime": "8 menit baca",
+    "author": "Shiren Marsya Leonata",
+    "image": "assets/images/giftset-custom.jpg",
+    "excerpt": "Cari jasa merchandise custom Malang untuk souvenir perusahaan? Pelajari ide corporate gift, perbedaan gift set dan welcome kit, serta proses pemesanannya."
+  }
+,
+
   {
     slug: "apa-itu-merchandise-custom",
     title: "Apa Itu Merchandise Custom? Pengertian, Jenis, dan Manfaatnya",
