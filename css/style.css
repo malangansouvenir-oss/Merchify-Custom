@@ -2155,17 +2155,17 @@ body.page-home .site-header:not(.is-scrolled) .menu-toggle {
 }
 
 /* Transparent hero navbar at top (Beranda): white-gold logo & white nav text */
-.site-header--hero:not(.is-scrolled) {
+body:has(.hero--video) .site-header:not(.is-scrolled) {
   background-color: transparent !important;
   border-bottom-color: transparent !important;
 }
-.site-header--hero:not(.is-scrolled) .brand-logo__img--dark {
+body:has(.hero--video) .site-header:not(.is-scrolled) .brand-logo__img--dark {
   display: none !important;
 }
-.site-header--hero:not(.is-scrolled) .brand-logo__img--light {
+body:has(.hero--video) .site-header:not(.is-scrolled) .brand-logo__img--light {
   display: block !important;
 }
-.site-header--hero:not(.is-scrolled) .nav-link,
-.site-header--hero:not(.is-scrolled) .menu-toggle {
+body:has(.hero--video) .site-header:not(.is-scrolled) .nav-link,
+body:has(.hero--video) .site-header:not(.is-scrolled) .menu-toggle {
   color: #FFFFFF !important;
 }
