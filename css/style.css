@@ -2442,3 +2442,83 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
     transform: none;
   }
 }
+
+/* =========================================================================
+   EDITORIAL BOUTIQUE MERCHANDISE CATALOG
+   ========================================================================= */
+#catalog-grid ~ .empty-state,
+.toolbar {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.filter-pills {
+  gap: 24px;
+  border-bottom: 1px solid #E6DCD2;
+  padding-bottom: 0;
+}
+
+.filter-pill {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 10px 2px !important;
+  color: #6E5B50 !important;
+  font-weight: 500;
+  transition: color 0.28s ease, border-color 0.28s ease;
+}
+
+.filter-pill:hover {
+  color: #3B2314 !important;
+}
+
+.filter-pill.is-active {
+  color: #5C1A24 !important;
+  font-weight: 600;
+  border-bottom-color: #5C1A24 !important;
+}
+
+/* Boutique Editorial Card */
+#catalog-grid .product-card {
+  border-radius: 12px;
+  border: 1px solid #EAE1D7;
+  background: #FFFDF9;
+  box-shadow: none;
+  transition: border-color 0.35s ease;
+}
+
+#catalog-grid .product-card:hover {
+  transform: none;
+  box-shadow: 0 6px 18px rgba(44, 24, 16, 0.05);
+  border-color: #D5C5B6;
+}
+
+#catalog-grid .product-card__media img {
+  aspect-ratio: 4 / 5 !important;
+  object-fit: cover !important;
+  object-position: center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#catalog-grid .product-card:hover .product-card__media img {
+  transform: scale(1.035) translateY(-2px);
+}
+
+#catalog-grid .product-card__actions .btn,
+#catalog-grid .product-card__body .btn-group .btn {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #catalog-grid .product-card__media img {
+    transition: none;
+    transform: none;
+  }
+}
