@@ -225,3 +225,24 @@ document.querySelectorAll('.faq-list details, details.faq-item').forEach((el) =>
     });
   });
 })();
+
+// Separate click toggle for Katalog mega dropdown arrow button
+(() => {
+  const mega = document.querySelector('.nav-item--mega');
+  const toggleBtn = document.querySelector('.nav-mega-toggle');
+  if (!mega || !toggleBtn) return;
+
+  toggleBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isOpen = mega.classList.toggle('is-open');
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!mega.contains(e.target)) {
+      mega.classList.remove('is-open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();

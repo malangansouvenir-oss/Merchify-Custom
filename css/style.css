@@ -3081,3 +3081,16 @@ body:has(.hero--video) .grid-4 .product-card__body .btn-group .btn:first-child {
   border: 1px solid #5C1A24 !important;
   color: #5C1A24 !important;
 }
+
+/* Click-toggle support for Katalog mega dropdown arrow */
+.nav-item--mega.is-open .mega-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nav-item--mega.is-open .nav-chevron {
+  transform: rotate(180deg);
+}
+body:has(.hero--video) .site-header:not(.is-scrolled) .nav-mega-toggle {
+  color: #FFFFFF !important;
+}
