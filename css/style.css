@@ -2784,3 +2784,26 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
 #catalog-grid .product-card > :not(.product-card__media) {
   padding: 14px 18px 16px !important;
 }
+
+/* Balanced 4-column symmetric Catalog grid matching site container */
+#catalog-grid {
+  max-width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+}
+@media (max-width: 1024px) {
+  #catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 640px) {
+  #catalog-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+#catalog-grid .product-card__media img {
+  aspect-ratio: 4 / 3 !important;
+}
+#catalog-grid .product-card > :not(.product-card__media) {
+  padding: 16px 18px 18px !important;
+}
