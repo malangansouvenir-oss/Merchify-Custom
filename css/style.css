@@ -2772,3 +2772,15 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
   padding-bottom: 7px !important;
   font-size: 0.82rem;
 }
+
+/* Slightly smaller & sleeker 3-column Catalog cards */
+#catalog-grid {
+  max-width: 960px;
+  gap: 20px !important;
+}
+#catalog-grid .product-card__media img {
+  aspect-ratio: 16 / 10 !important;
+}
+#catalog-grid .product-card > :not(.product-card__media) {
+  padding: 14px 18px 16px !important;
+}
