@@ -2980,3 +2980,104 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
     height: 130px;
   }
 }
+
+/* =========================================================================
+   MATCH BERANDA PRODUCT CARDS EXACTLY WITH CATALOG CARDS
+   ========================================================================= */
+body:has(.hero--video) .grid-4 {
+  display: grid !important;
+  max-width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+}
+@media (max-width: 1024px) {
+  body:has(.hero--video) .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 640px) {
+  body:has(.hero--video) .grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+}
+body:has(.hero--video) .grid-4 .product-card {
+  background: #FFFDF9 !important;
+  border: 1px solid #E2D6C8 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(44, 24, 16, 0.05) !important;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+body:has(.hero--video) .grid-4 .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(44, 24, 16, 0.09) !important;
+  border-color: #CBB8A6 !important;
+}
+body:has(.hero--video) .grid-4 .product-card__media {
+  border-radius: 0 !important;
+}
+body:has(.hero--video) .grid-4 .product-card__media img {
+  aspect-ratio: 5 / 4 !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  object-fit: cover !important;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body:has(.hero--video) .grid-4 .product-card:hover .product-card__media img {
+  transform: scale(1.045);
+}
+body:has(.hero--video) .grid-4 .product-card > :not(.product-card__media) {
+  box-sizing: border-box;
+  padding: 16px 18px 18px !important;
+}
+body:has(.hero--video) .grid-4 .product-card__body .badge {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-bottom: 6px !important;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #8B6914;
+}
+body:has(.hero--video) .grid-4 .product-card__body h3 {
+  font-size: 1.02rem;
+  line-height: 1.35;
+  margin-bottom: 6px;
+  color: #2C1810;
+}
+body:has(.hero--video) .grid-4 .product-card__body p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #5F524C;
+  margin-bottom: 12px;
+}
+body:has(.hero--video) .grid-4 .product-card__actions,
+body:has(.hero--video) .grid-4 .product-card__body .btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px !important;
+  padding: 12px 0 2px !important;
+  margin-top: auto;
+  border-top: 1px solid #EAE1D7;
+}
+body:has(.hero--video) .grid-4 .product-card__actions .btn,
+body:has(.hero--video) .grid-4 .product-card__body .btn-group .btn {
+  flex: 1;
+  min-height: 36px;
+  padding: 7px 12px !important;
+  font-size: 0.82rem;
+  border-radius: 8px !important;
+}
+body:has(.hero--video) .grid-4 .product-card__actions .btn:first-child,
+body:has(.hero--video) .grid-4 .product-card__body .btn-group .btn:first-child {
+  background: transparent !important;
+  border: 1px solid #5C1A24 !important;
+  color: #5C1A24 !important;
+}
