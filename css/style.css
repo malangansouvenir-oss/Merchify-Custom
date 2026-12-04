@@ -2254,3 +2254,54 @@ body:has(.hero--video) .site-header:not(.is-scrolled) .menu-toggle {
     display: none;
   }
 }
+
+/* =========================================================================
+   COMPREHENSIVE HOMEPAGE EDITORIAL POLISH (Modern Classic)
+   ========================================================================= */
+body:has(.hero--video) .hero-description {
+  max-width: 64ch;
+  line-height: 1.72;
+}
+
+body:has(.hero--video) .section {
+  padding-top: 68px;
+  padding-bottom: 68px;
+}
+
+body:has(.hero--video) .product-card {
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+body:has(.hero--video) .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(44, 24, 16, 0.08);
+}
+
+body:has(.hero--video) .product-card img {
+  transition: transform 0.38s ease;
+}
+
+body:has(.hero--video) .product-card:hover img {
+  transform: scale(1.04);
+}
+
+body:has(.hero--video) #ulasan-pembeli .review-card,
+body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
+  border-top: 3px solid var(--accent-dark, #5C1A24);
+  box-shadow: 0 8px 24px rgba(44, 24, 16, 0.05);
+}
+
+@media (max-width: 768px) {
+  body:has(.hero--video) .section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.hero--video) .product-card,
+  body:has(.hero--video) .product-card img {
+    transition: none;
+    transform: none;
+  }
+}
