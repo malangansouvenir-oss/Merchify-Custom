@@ -2129,3 +2129,13 @@ body.page-home .site-header:not(.is-scrolled) .menu-toggle {
 .faq-list details.faq-item[open] .faq-answer {
   opacity: 1;
 }
+
+/* Responsive horizontal logo sizing */
+@media (max-width: 768px) {
+  .brand-logo__img {
+    width: 170px !important;
+  }
+  .footer-logo__img {
+    width: 210px !important;
+  }
+}
