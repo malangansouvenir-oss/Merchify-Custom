@@ -2305,3 +2305,25 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
     transform: none;
   }
 }
+
+/* Full-width flush product card image on Catalog & grids */
+.product-card {
+  padding: 0 !important;
+  overflow: hidden;
+}
+.product-card__media {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+}
+.product-card__media img {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+  display: block;
+}
+.product-card__body {
+  padding: 18px 20px 22px !important;
+}
