@@ -2327,3 +2327,118 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
 .product-card__body {
   padding: 18px 20px 22px !important;
 }
+
+/* =========================================================================
+   CATALOG EDITORIAL POLISH (Toolbar, 4:3 Photo, Line-Clamp, Equal Buttons)
+   ========================================================================= */
+#catalog-grid {
+  gap: 24px;
+}
+
+.toolbar {
+  margin-top: 8px;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border-radius: 16px;
+}
+
+.toolbar-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFDF9;
+  border: 1px solid #E6DCD2;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(44, 24, 16, 0.08);
+  border-color: rgba(92, 26, 36, 0.25);
+}
+
+.product-card__media img {
+  aspect-ratio: 4 / 3;
+  height: auto !important;
+  object-fit: cover !important;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-card__media img {
+  transform: scale(1.04);
+}
+
+.product-card__body {
+  padding: 18px 20px 20px !important;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-card__body p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.product-card__actions,
+.product-card__body .btn-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.product-card__actions .btn,
+.product-card__body .btn-group .btn {
+  width: 100%;
+  justify-content: center;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .toolbar {
+    padding: 16px;
+  }
+  .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-pill {
+    flex-shrink: 0;
+  }
+  .wa-float {
+    bottom: 16px;
+    right: 16px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-card__media img {
+    transition: none;
+    transform: none;
+  }
+}
