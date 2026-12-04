@@ -2717,3 +2717,18 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
   text-align: center;
   min-height: 40px;
 }
+
+/* =========================================================================
+   FINAL SPACING REFINEMENT: GUARANTEED INNER PADDING FOR TEXT & BUTTONS
+   ========================================================================= */
+#catalog-grid .product-card > :not(.product-card__media) {
+  box-sizing: border-box;
+  padding: 20px 24px 22px !important;
+}
+
+#catalog-grid .product-card__actions,
+#catalog-grid .product-card__body .btn-group {
+  box-sizing: border-box;
+  padding: 16px 0 4px !important;
+  gap: 14px !important;
+}
