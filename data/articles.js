@@ -10,7 +10,7 @@ window.MC_ARTICLES = [
     "date": "2026-12-03",
     "readTime": "8 menit baca",
     "author": "Shiren Marsya Leonata",
-    "image": "assets/images/hero-merchandise.jpg",
+    "image": "assets/images/corporate-merch.jpg",
     "excerpt": "Butuh jasa merchandise custom Malang untuk perusahaan, seminar, kampus, atau komunitas? Temukan pilihan produk, teknik custom, dan alur pemesanannya."
   },
   {
@@ -20,7 +20,7 @@ window.MC_ARTICLES = [
     "date": "2026-12-03",
     "readTime": "7 menit baca",
     "author": "Shiren Marsya Leonata",
-    "image": "assets/images/seminar-kit.jpg",
+    "image": "assets/images/totebag-seminar-custom.jpg",
     "excerpt": "Siapkan seminar kit custom Malang untuk seminar, workshop, dan acara kampus. Pelajari pilihan isi paket, kombinasi, dan alur pemesanannya."
   },
   {
@@ -30,7 +30,7 @@ window.MC_ARTICLES = [
     "date": "2026-12-03",
     "readTime": "7 menit baca",
     "author": "Shiren Marsya Leonata",
-    "image": "assets/images/branding-kit.jpg",
+    "image": "assets/images/tumbler-travel-custom.jpg",
     "excerpt": "Cari jasa merchandise custom Malang untuk tumbler dan tote bag perusahaan? Pelajari keunggulan, perbedaan fungsi, teknik cetak, dan alur pemesanannya."
   },
   {
@@ -40,7 +40,7 @@ window.MC_ARTICLES = [
     "date": "2026-12-03",
     "readTime": "8 menit baca",
     "author": "Shiren Marsya Leonata",
-    "image": "assets/images/giftset-custom.jpg",
+    "image": "assets/images/mug-minimalis-custom.jpg",
     "excerpt": "Cari jasa merchandise custom Malang untuk souvenir perusahaan? Pelajari ide corporate gift, perbedaan gift set dan welcome kit, serta proses pemesanannya."
   }
 ,
@@ -53,7 +53,7 @@ window.MC_ARTICLES = [
     dateFormatted: "28 November 2026",
     author: "Shiren Marsya Leonata",
     readTime: "5 menit baca",
-    image: "assets/images/hero-merchandise.jpg",
+    image: "assets/images/tumbler-custom.jpg",
     alt: "Berbagai contoh merchandise custom seperti tumbler, tote bag, notebook, mug, dan gift box",
     excerpt: "Merchandise custom adalah produk promosi atau perlengkapan khusus yang desain, warna, dan logonya disesuaikan dengan identitas brand atau acara Anda."
   },
@@ -65,7 +65,7 @@ window.MC_ARTICLES = [
     dateFormatted: "25 November 2026",
     author: "Shiren Marsya Leonata",
     readTime: "7 menit baca",
-    image: "assets/images/seminar-kit.jpg",
+    image: "assets/images/pulpen-seminar-custom.jpg",
     alt: "Rangkaian perlengkapan seminar kit custom meliputi tote bag, notebook, tumbler, dan lanyard",
     excerpt: "Daftar rekomendasi seminar kit yang fungsional, mulai dari lanyard, notebook A5, pulpen metal, hingga tumbler stainless yang disukai peserta."
   },
@@ -77,7 +77,7 @@ window.MC_ARTICLES = [
     dateFormatted: "21 November 2026",
     author: "Shiren Marsya Leonata",
     readTime: "6 menit baca",
-    image: "assets/images/corporate-merch.jpg",
+    image: "assets/images/lanyard-corporate-custom.jpg",
     alt: "Paket merchandise perusahaan berisi tumbler, mug keramik, notebook, dan pulpen",
     excerpt: "Panduan praktis menentukan merchandise corporate berdasarkan karakter penerima, kegunaan harian, teknik cetak, serta anggaran perusahaan."
   },
@@ -89,7 +89,7 @@ window.MC_ARTICLES = [
     dateFormatted: "18 November 2026",
     author: "Shiren Marsya Leonata",
     readTime: "5 menit baca",
-    image: "assets/images/event-souvenir.jpg",
+    image: "assets/images/kaos-gathering-custom.jpg",
     alt: "Souvenir event berupa tote bag kanvas, kaos acara, dan lanyard custom",
     excerpt: "Menyesuaikan pilihan souvenir custom untuk pameran, peluncuran produk, gathering komunitas, hingga acara perayaan instansi."
   },
@@ -101,7 +101,7 @@ window.MC_ARTICLES = [
     dateFormatted: "14 November 2026",
     author: "Shiren Marsya Leonata",
     readTime: "5 menit baca",
-    image: "assets/images/branding-kit.jpg",
+    image: "assets/images/totebag-resleting-custom.jpg",
     alt: "Kombinasi gift box, tote bag, dan lanyard custom untuk memperkuat identitas brand",
     excerpt: "Bagaimana merchandise fungsional membantu meningkatkan brand recall, memperkuat citra profesional, dan menciptakan kedekatan dengan audiens."
   },
@@ -113,7 +113,7 @@ window.MC_ARTICLES = [
     dateFormatted: "10 November 2026",
     author: "Shiren Marsya Leonata",
     readTime: "6 menit baca",
-    image: "assets/images/about-studio.jpg",
+    image: "assets/images/tumbler-led-custom.jpg",
     alt: "Sampel produk tote bag, kaos, notebook, dan mug keramik hasil produksi merchandise custom",
     excerpt: "Kriteria penting sebelum memesan ke vendor: kejelasan spesifikasi bahan, komunikasi desain, konfirmasi mockup, serta transparansi estimasi produksi."
   },
@@ -137,7 +137,7 @@ window.MC_ARTICLES = [
     dateFormatted: "1 November 2026",
     author: "Shiren Marsya Leonata",
     readTime: "5 menit baca",
-    image: "assets/images/notebook-custom.jpg",
+    image: "assets/images/seminar-kit.jpg",
     alt: "Notebook hardcover custom dengan pulpen sebagai contoh item persiapan desain merchandise",
     excerpt: "Langkah terstruktur mulai dari menentukan tujuan acara, menyiapkan file logo vektor, menyetujui preview desain, hingga proses produksi."
   }
