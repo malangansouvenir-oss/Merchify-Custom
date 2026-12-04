@@ -2652,3 +2652,68 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
 #catalog-grid .product-card__body {
   padding: 18px 20px 20px !important;
 }
+
+/* =========================================================================
+   CATALOG 3-COLUMN WIDE CARDS & GENEROUS SPACING
+   ========================================================================= */
+#catalog-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 28px !important;
+}
+
+@media (max-width: 1024px) {
+  #catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #catalog-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
+
+#catalog-grid .product-card__media img {
+  aspect-ratio: 5 / 4 !important;
+}
+
+#catalog-grid .product-card__body {
+  padding: 20px 24px 22px !important;
+}
+
+#catalog-grid .product-card__body .badge {
+  margin-bottom: 8px !important;
+}
+
+#catalog-grid .product-card__body h3 {
+  margin-bottom: 10px;
+}
+
+#catalog-grid .product-card__body p {
+  -webkit-line-clamp: 3;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+#catalog-grid .product-card__actions,
+#catalog-grid .product-card__body .btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 14px;
+  margin-top: auto;
+}
+
+#catalog-grid .product-card__actions .btn,
+#catalog-grid .product-card__body .btn-group .btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 40px;
+}
