@@ -2522,3 +2522,98 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
     transform: none;
   }
 }
+
+/* =========================================================================
+   ELEGANT EDITORIAL PRODUCT GALLERY (Catalog Cards)
+   ========================================================================= */
+#catalog-grid {
+  gap: 32px 24px;
+}
+
+#catalog-grid .product-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+#catalog-grid .product-card:hover {
+  box-shadow: none;
+}
+
+#catalog-grid .product-card__media {
+  border-radius: 14px !important;
+  overflow: hidden;
+  background: #F3ECE4;
+}
+
+#catalog-grid .product-card__media img {
+  aspect-ratio: 10 / 11 !important;
+  border-radius: 14px !important;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#catalog-grid .product-card:hover .product-card__media img {
+  transform: scale(1.045);
+}
+
+#catalog-grid .product-card__body {
+  padding: 16px 2px 6px !important;
+}
+
+#catalog-grid .product-card__body .badge {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-bottom: 6px !important;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #8B6914;
+}
+
+#catalog-grid .product-card__body h3 {
+  font-size: 1.1rem;
+  line-height: 1.35;
+  margin-bottom: 6px;
+  color: #2C1810;
+}
+
+#catalog-grid .product-card__body p {
+  -webkit-line-clamp: 2;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #5F524C;
+  margin-bottom: 14px;
+}
+
+#catalog-grid .product-card__actions,
+#catalog-grid .product-card__body .btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #EAE1D7;
+}
+
+#catalog-grid .product-card__actions .btn:first-child,
+#catalog-grid .product-card__body .btn-group .btn:first-child {
+  width: auto;
+  background: transparent !important;
+  border: none !important;
+  padding: 4px 0 !important;
+  color: #5C1A24 !important;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+#catalog-grid .product-card__actions .btn:last-child,
+#catalog-grid .product-card__body .btn-group .btn:last-child {
+  width: auto;
+  padding: 7px 16px !important;
+  font-size: 0.82rem;
+  border-radius: 999px;
+}
