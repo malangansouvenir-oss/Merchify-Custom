@@ -2953,3 +2953,30 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
 .nav-item--mega:focus-within .nav-chevron {
   transform: rotate(180deg);
 }
+
+/* Etalase Gambar Merchandise (Koleksi Marquee) */
+.koleksi-marquee__item {
+  width: 220px;
+  height: 170px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #E6DCD2;
+  background: #FAF6F0;
+}
+.koleksi-marquee__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.koleksi-marquee__item:hover img {
+  transform: scale(1.05);
+}
+@media (max-width: 768px) {
+  .koleksi-marquee__item {
+    width: 165px;
+    height: 130px;
+  }
+}
