@@ -62,15 +62,35 @@ document.addEventListener("DOMContentLoaded", () => {
     contactWhatsApp(productName);
   });
 
-  // 3. FAQ Accordion
-  const faqItems = document.querySelectorAll(".faq-item");
-  faqItems.forEach((item) => {
-    const button = item.querySelector(".faq-question");
-    if (!button) return;
-    button.addEventListener("click", () => {
-      const willOpen = !item.classList.contains("is-open");
-      item.classList.toggle("is-open", willOpen);
-      button.setAttribute("aria-expanded", String(willOpen));
+  // 3. FAQ Accordion (Exclusive Single Open per group)
+  document.querySelectorAll(".faq-list").forEach((group) => {
+    const items = Array.from(group.querySelectorAll(".faq-item"));
+    let activeIndex = null;
+
+    items.forEach((item, idx) => {
+      const button = item.querySelector(".faq-question");
+      if (!button) return;
+      item.classList.remove("is-open");
+      button.setAttribute("aria-expanded", "false");
+
+      button.addEventListener("click", () => {
+        if (activeIndex === idx) {
+          item.classList.remove("is-open");
+          button.setAttribute("aria-expanded", "false");
+          activeIndex = null;
+        } else {
+          items.forEach((other, oIdx) => {
+            if (oIdx !== idx) {
+              other.classList.remove("is-open");
+              const otherBtn = other.querySelector(".faq-question");
+              if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+          item.classList.add("is-open");
+          button.setAttribute("aria-expanded", "true");
+          activeIndex = idx;
+        }
+      });
     });
   });
 
