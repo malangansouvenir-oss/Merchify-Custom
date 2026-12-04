@@ -21,16 +21,25 @@ document.addEventListener("DOMContentLoaded", () => {
   let sortMode = "default";
   let currentPage = 1;
 
-  // Read category query parameter if navigated from homepage category links
+  // Read category query parameter if navigated from mega dropdown or links
+  const catSelect = document.getElementById("catalog-category-select");
   const params = new URLSearchParams(window.location.search);
-  const initialCategory = params.get("kategori");
-  if (initialCategory) {
-    const matchedBtn = filterButtons.find(
-      (btn) => btn.getAttribute("data-category-filter").toLowerCase() === initialCategory.toLowerCase()
+  const initialCategory = params.get("kategori") || params.get("category");
+  if (initialCategory && catSelect) {
+    const matchedOpt = Array.from(catSelect.options).find(
+      (opt) => opt.value.toLowerCase() === initialCategory.toLowerCase()
     );
-    if (matchedBtn) {
-      activeCategory = matchedBtn.getAttribute("data-category-filter");
+    if (matchedOpt) {
+      activeCategory = matchedOpt.value;
+      catSelect.value = matchedOpt.value;
     }
+  }
+  if (catSelect) {
+    catSelect.addEventListener("change", () => {
+      activeCategory = catSelect.value;
+      currentPage = 1;
+      applyFilters();
+    });
   }
 
   function updateFilterPills() {
