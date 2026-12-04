@@ -2153,3 +2153,19 @@ body.page-home .site-header:not(.is-scrolled) .menu-toggle {
 .site-header:not(.is-scrolled) .nav-link.is-active {
   color: #5C1A24;
 }
+
+/* Transparent hero navbar at top (Beranda): white-gold logo & white nav text */
+.site-header--hero:not(.is-scrolled) {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+}
+.site-header--hero:not(.is-scrolled) .brand-logo__img--dark {
+  display: none !important;
+}
+.site-header--hero:not(.is-scrolled) .brand-logo__img--light {
+  display: block !important;
+}
+.site-header--hero:not(.is-scrolled) .nav-link,
+.site-header--hero:not(.is-scrolled) .menu-toggle {
+  color: #FFFFFF !important;
+}
