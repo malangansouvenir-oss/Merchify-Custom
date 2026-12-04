@@ -2732,3 +2732,43 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
   padding: 16px 0 4px !important;
   gap: 14px !important;
 }
+
+/* =========================================================================
+   FINAL REFINEMENT: COMPACT & BALANCED 3-COLUMN CARD PROPORTIONS
+   ========================================================================= */
+#catalog-grid {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 24px !important;
+}
+
+#catalog-grid .product-card > :not(.product-card__media) {
+  padding: 16px 20px 18px !important;
+}
+
+#catalog-grid .product-card__body h3 {
+  font-size: 1.02rem;
+  margin-bottom: 6px;
+}
+
+#catalog-grid .product-card__body p {
+  -webkit-line-clamp: 2;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+#catalog-grid .product-card__actions,
+#catalog-grid .product-card__body .btn-group {
+  padding: 12px 0 2px !important;
+  gap: 12px !important;
+}
+
+#catalog-grid .product-card__actions .btn,
+#catalog-grid .product-card__body .btn-group .btn {
+  min-height: 36px;
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+  font-size: 0.82rem;
+}
