@@ -2617,3 +2617,38 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
   font-size: 0.82rem;
   border-radius: 999px;
 }
+
+/* =========================================================================
+   RESTORE DISTINCT IVORY CARD CONTAINER (Editorial Gallery + Clear Bounds)
+   ========================================================================= */
+#catalog-grid {
+  gap: 28px 24px;
+}
+
+#catalog-grid .product-card {
+  background: #FFFDF9 !important;
+  border: 1px solid #E2D6C8 !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(44, 24, 16, 0.05) !important;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+
+#catalog-grid .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(44, 24, 16, 0.09) !important;
+  border-color: #CBB8A6 !important;
+}
+
+#catalog-grid .product-card__media {
+  border-radius: 0 !important;
+}
+
+#catalog-grid .product-card__media img {
+  aspect-ratio: 4 / 3 !important;
+  border-radius: 0 !important;
+}
+
+#catalog-grid .product-card__body {
+  padding: 18px 20px 20px !important;
+}
