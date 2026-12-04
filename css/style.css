@@ -2169,3 +2169,88 @@ body:has(.hero--video) .site-header:not(.is-scrolled) .nav-link,
 body:has(.hero--video) .site-header:not(.is-scrolled) .menu-toggle {
   color: #FFFFFF !important;
 }
+
+/* Klien Kami: Premium Infinite Logo Marquee */
+.clients-section {
+  overflow-x: hidden;
+}
+.clients-marquee {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  padding: 20px 0;
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+.clients-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  padding-right: 56px;
+  flex-shrink: 0;
+  animation: clientsMarquee 34s linear infinite;
+}
+.clients-marquee:hover .clients-marquee__track {
+  animation-play-state: paused;
+}
+.clients-marquee__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.clients-marquee__item:hover {
+  transform: scale(1.07);
+  box-shadow: 0 8px 20px rgba(44, 24, 16, 0.08);
+}
+.clients-marquee__item img {
+  max-height: 46px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  display: block;
+}
+.clients-closing {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--accent-dark, #5C1A24);
+  font-style: italic;
+}
+@keyframes clientsMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@media (max-width: 768px) {
+  .clients-marquee__track {
+    gap: 36px;
+    padding-right: 36px;
+    animation-duration: 24s;
+  }
+  .clients-marquee__item img {
+    max-height: 36px;
+    max-width: 115px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee {
+    flex-wrap: wrap;
+    justify-content: center;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .clients-marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+  .clients-marquee__track[aria-hidden="true"] {
+    display: none;
+  }
+}
