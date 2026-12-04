@@ -199,3 +199,26 @@ document.addEventListener("DOMContentLoaded", () => {
     if (pill) pill.click();
   });
 })();
+
+// Direct category dropdown filter (without horizontal pills)
+(() => {
+  const catSelect = document.getElementById('catalog-category-select');
+  const grid = document.getElementById('catalog-grid');
+  const countEl = document.getElementById('catalog-count');
+  const emptyEl = document.getElementById('catalog-empty');
+  if (!catSelect || !grid) return;
+
+  catSelect.addEventListener('change', () => {
+    const val = catSelect.value;
+    const cards = Array.from(grid.querySelectorAll('.product-card'));
+    let visible = 0;
+    cards.forEach((card) => {
+      const cat = card.getAttribute('data-category') || '';
+      const match = val === 'Semua' || cat.toLowerCase() === val.toLowerCase();
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    if (countEl) countEl.textContent = `Menampilkan ${visible} produk merchandise custom`;
+    if (emptyEl) emptyEl.classList.toggle('is-hidden', visible > 0);
+  });
+})();

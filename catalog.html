@@ -391,41 +391,27 @@
                 <option value="min-asc">Minimum Order Terendah</option>
               </select>
             </div>
-            <div>
-              <label for="catalog-category-select" class="sr-only">Pilih Kategori Produk</label>
-              <select id="catalog-category-select" class="select-input" aria-label="Pilih kategori produk">
-                <option value="Semua">Semua Produk</option>
-                <option value="Tumbler">Tumbler</option>
-                <option value="Tote Bag">Tote Bag</option>
-                <option value="Mug">Mug</option>
-                <option value="Kaos">Kaos</option>
-                <option value="Lanyard">Lanyard</option>
-                <option value="Notebook">Notebook</option>
-                <option value="Pulpen">Pulpen</option>
-                <option value="Gift Set">Gift Set</option>
-                <option value="Seminar Kit">Seminar Kit</option>
-                <option value="Produk Lainnya">Produk Lainnya</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="filter-pills" role="group" aria-label="Filter kategori produk">
-            <button type="button" class="filter-pill is-active" data-category-filter="Semua" aria-pressed="true">Semua</button>
-            <button type="button" class="filter-pill" data-category-filter="Tumbler" aria-pressed="false">Tumbler</button>
-            <button type="button" class="filter-pill" data-category-filter="Tote Bag" aria-pressed="false">Tote Bag</button>
-            <button type="button" class="filter-pill" data-category-filter="Mug" aria-pressed="false">Mug</button>
-            <button type="button" class="filter-pill" data-category-filter="Kaos" aria-pressed="false">Kaos</button>
-            <button type="button" class="filter-pill" data-category-filter="Lanyard" aria-pressed="false">Lanyard</button>
-            <button type="button" class="filter-pill" data-category-filter="Notebook" aria-pressed="false">Notebook</button>
-            <button type="button" class="filter-pill" data-category-filter="Pulpen" aria-pressed="false">Pulpen</button>
-            <button type="button" class="filter-pill" data-category-filter="Gift Set" aria-pressed="false">Gift Set</button>
-            <button type="button" class="filter-pill" data-category-filter="Corporate" aria-pressed="false">Corporate</button>
-            <button type="button" class="filter-pill" data-category-filter="Seminar" aria-pressed="false">Seminar</button>
           </div>
         </div>
 
-        <div class="results-bar">
-          <p id="catalog-count">Menampilkan 24 produk merchandise custom</p>
+        <div class="results-bar" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+          <p id="catalog-count" style="margin:0;">Menampilkan 24 produk merchandise custom</p>
+          <div>
+            <label for="catalog-category-select" class="sr-only">Pilih Kategori Produk</label>
+            <select id="catalog-category-select" class="select-input" aria-label="Filter kategori produk" style="min-width:200px;background-color:#FAF6F0;border:1px solid #E2D6C8;border-radius:10px;">
+              <option value="Semua">Semua Kategori</option>
+              <option value="Tumbler">Tumbler</option>
+              <option value="Tote Bag">Tote Bag</option>
+              <option value="Mug">Mug</option>
+              <option value="Kaos">Kaos</option>
+              <option value="Lanyard">Lanyard</option>
+              <option value="Notebook">Notebook</option>
+              <option value="Pulpen">Pulpen</option>
+              <option value="Gift Set">Gift Set</option>
+              <option value="Corporate">Corporate</option>
+              <option value="Seminar">Seminar</option>
+            </select>
+          </div>
         </div>
 
         <div id="catalog-grid" class="grid-4">

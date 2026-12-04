@@ -2807,3 +2807,23 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
 #catalog-grid .product-card > :not(.product-card__media) {
   padding: 16px 18px 18px !important;
 }
+
+/* =========================================================================
+   MODERN EDITORIAL E-COMMERCE CATALOG (5:4 Photo, 16px Radius, Outline Detail)
+   ========================================================================= */
+#catalog-grid .product-card {
+  border-radius: 16px !important;
+}
+#catalog-grid .product-card__media img {
+  aspect-ratio: 5 / 4 !important;
+}
+#catalog-grid .product-card__actions .btn:first-child,
+#catalog-grid .product-card__body .btn-group .btn:first-child {
+  border: 1px solid #5C1A24 !important;
+  border-radius: 8px !important;
+  padding: 7px 12px !important;
+}
+#catalog-grid .product-card__actions .btn:last-child,
+#catalog-grid .product-card__body .btn-group .btn:last-child {
+  border-radius: 8px !important;
+}
