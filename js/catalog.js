@@ -222,3 +222,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (emptyEl) emptyEl.classList.toggle('is-hidden', visible > 0);
   });
 })();
+
+// Apply ?kategori=... from URL query parameter on load
+(() => {
+  const catSelect = document.getElementById('catalog-category-select');
+  if (!catSelect) return;
+  const params = new URLSearchParams(window.location.search);
+  const kat = params.get('kategori');
+  if (kat) {
+    const matchOpt = Array.from(catSelect.options).find(
+      (o) => o.value.toLowerCase() === kat.toLowerCase()
+    );
+    if (matchOpt) {
+      catSelect.value = matchOpt.value;
+      catSelect.dispatchEvent(new Event('change'));
+    }
+  }
+})();
