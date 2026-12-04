@@ -2139,3 +2139,17 @@ body.page-home .site-header:not(.is-scrolled) .menu-toggle {
     width: 210px !important;
   }
 }
+
+/* Navbar at top of page (before scroll): soft cream with dark brown/burgundy text */
+.site-header:not(.is-scrolled) {
+  background-color: #FAF6F0;
+  border-bottom: 1px solid rgba(92, 26, 36, 0.1);
+}
+.site-header:not(.is-scrolled) .nav-link,
+.site-header:not(.is-scrolled) .menu-toggle {
+  color: #3B2314;
+}
+.site-header:not(.is-scrolled) .nav-link:hover,
+.site-header:not(.is-scrolled) .nav-link.is-active {
+  color: #5C1A24;
+}
