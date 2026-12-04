@@ -2947,3 +2947,9 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
     display: none;
   }
 }
+
+/* Rotate Katalog chevron when mega dropdown is open */
+.nav-item--mega:hover .nav-chevron,
+.nav-item--mega:focus-within .nav-chevron {
+  transform: rotate(180deg);
+}
