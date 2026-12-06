@@ -3255,3 +3255,41 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
     transform: none !important;
   }
 }
+
+/* =========================================================================
+   BLOG HERO EDITORIAL FADE ANIMATIONS
+   ========================================================================= */
+@keyframes blogHeroBgFade {
+  from { opacity: 0; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
+}
+.blog-hero__bg {
+  animation: blogHeroBgFade 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+.blog-hero__crumb {
+  opacity: 0;
+  animation: tentangHeroFade 0.5s ease 0.14s forwards;
+}
+.blog-hero__label {
+  opacity: 0;
+  animation: tentangHeroFade 0.55s ease 0.24s forwards;
+}
+.blog-hero__title {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.7s cubic-bezier(0.25, 1, 0.5, 1) 0.36s forwards;
+}
+.blog-hero__desc {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.65s cubic-bezier(0.25, 1, 0.5, 1) 0.5s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-hero__bg,
+  .blog-hero__crumb,
+  .blog-hero__label,
+  .blog-hero__title,
+  .blog-hero__desc {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
