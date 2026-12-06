@@ -3336,3 +3336,46 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
     transform: none !important;
   }
 }
+
+/* =========================================================================
+   PENULIS HERO ELEGANT PORTRAIT REVEAL ANIMATIONS
+   ========================================================================= */
+@keyframes penulisHeroBgReveal {
+  from { opacity: 0; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
+}
+.penulis-hero__bg {
+  animation: penulisHeroBgReveal 1.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+.penulis-hero__overlay {
+  opacity: 0;
+  animation: tentangHeroFade 1.2s ease-out 0.12s forwards;
+}
+.penulis-hero__crumb {
+  opacity: 0;
+  animation: tentangHeroFade 0.5s ease 0.18s forwards;
+}
+.penulis-hero__label {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.28s forwards;
+}
+.penulis-hero__title {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.72s cubic-bezier(0.25, 1, 0.5, 1) 0.4s forwards;
+}
+.penulis-hero__desc {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.65s cubic-bezier(0.25, 1, 0.5, 1) 0.54s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .penulis-hero__bg,
+  .penulis-hero__overlay,
+  .penulis-hero__crumb,
+  .penulis-hero__label,
+  .penulis-hero__title,
+  .penulis-hero__desc {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

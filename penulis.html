@@ -233,18 +233,19 @@
 
   <main id="main-content">
 
-    <section class="section" style="position:relative;overflow:hidden;min-height:420px;display:flex;align-items:center;padding:64px 0;background:url('assets/images/tentang-hero-bg.jpg') right center/cover no-repeat;">
-      <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(44,14,18,0.72) 0%,rgba(44,14,18,0.42) 55%,rgba(44,14,18,0.18) 100%);" aria-hidden="true"></div>
+    <section class="section" style="position:relative;overflow:hidden;min-height:420px;display:flex;align-items:center;padding:64px 0;">
+      <div class="penulis-hero__bg" style="position:absolute;inset:0;background:url('assets/images/tentang-hero-bg.jpg') right center/cover no-repeat;" aria-hidden="true"></div>
+      <div class="penulis-hero__overlay" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(44,14,18,0.72) 0%,rgba(44,14,18,0.42) 55%,rgba(44,14,18,0.18) 100%);" aria-hidden="true"></div>
       <div class="container" style="position:relative;z-index:1;">
-        <div class="reveal-on-scroll" style="max-width:620px;">
-          <nav class="breadcrumb breadcrumb--left" aria-label="Breadcrumb" style="color:#F5E9E2;margin-bottom:14px;">
+        <div style="max-width:620px;">
+          <nav class="breadcrumb breadcrumb--left penulis-hero__crumb" aria-label="Breadcrumb" style="color:#F5E9E2;margin-bottom:14px;">
             <a href="/" style="color:#F5E9E2;">Beranda</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page" style="color:#C59B52;">Penulis</span>
           </nav>
-          <span style="display:inline-block;font-size:0.76rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C59B52;margin-bottom:10px;">PENULIS</span>
-          <h1 style="font-size:clamp(2.1rem,3.8vw,3.1rem);line-height:1.15;margin:0 0 16px;color:#FFFFFF;">Mengenal Penulis Kami</h1>
-          <p style="font-size:1.04rem;line-height:1.75;color:#F5E9E2;margin:0;">Kenali sosok di balik berbagai cerita, informasi, dan inspirasi seputar merchandise custom yang kami hadirkan melalui Saka Souvenir.</p>
+          <span class="penulis-hero__label" style="display:inline-block;font-size:0.76rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C59B52;margin-bottom:10px;">PENULIS</span>
+          <h1 class="penulis-hero__title" style="font-size:clamp(2.1rem,3.8vw,3.1rem);line-height:1.15;margin:0 0 16px;color:#FFFFFF;">Mengenal Penulis Kami</h1>
+          <p class="penulis-hero__desc" style="font-size:1.04rem;line-height:1.75;color:#F5E9E2;margin:0;">Kenali sosok di balik berbagai cerita, informasi, dan inspirasi seputar merchandise custom yang kami hadirkan melalui Saka Souvenir.</p>
         </div>
       </div>
     </section>
