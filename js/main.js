@@ -94,26 +94,49 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. Hero Background Video Pause/Play Toggle & Reduced Motion Support
+  // 4. Hero Background Video Autoplay, Readiness & Pause/Play Toggle
   const heroVideo = document.getElementById("hero-bg-video");
   const heroVideoToggle = document.getElementById("hero-video-toggle");
   if (heroVideo && heroVideoToggle) {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const syncToggleUi = (isPaused) => {
+      heroVideoToggle.textContent = isPaused ? "Putar Video" : "Jeda Video";
+      heroVideoToggle.setAttribute("aria-pressed", isPaused ? "true" : "false");
+    };
+
+    const tryAutoplay = () => {
+      if (prefersReduced) {
+        heroVideo.pause();
+        syncToggleUi(true);
+        return;
+      }
+      heroVideo.muted = true;
+      const playPromise = heroVideo.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => syncToggleUi(false))
+          .catch(() => syncToggleUi(true));
+      }
+    };
+
     if (prefersReduced) {
       heroVideo.pause();
-      heroVideoToggle.textContent = "Putar Video";
-      heroVideoToggle.setAttribute("aria-pressed", "true");
+      syncToggleUi(true);
+    } else {
+      if (heroVideo.readyState >= 2) {
+        tryAutoplay();
+      } else {
+        heroVideo.addEventListener("loadeddata", tryAutoplay, { once: true });
+        heroVideo.addEventListener("canplay", tryAutoplay, { once: true });
+      }
     }
 
     heroVideoToggle.addEventListener("click", () => {
       if (heroVideo.paused) {
-        heroVideo.play().catch(() => {});
-        heroVideoToggle.textContent = "Jeda Video";
-        heroVideoToggle.setAttribute("aria-pressed", "false");
+        heroVideo.play().then(() => syncToggleUi(false)).catch(() => syncToggleUi(true));
       } else {
         heroVideo.pause();
-        heroVideoToggle.textContent = "Putar Video";
-        heroVideoToggle.setAttribute("aria-pressed", "true");
+        syncToggleUi(true);
       }
     });
   }
