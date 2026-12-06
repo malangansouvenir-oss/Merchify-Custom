@@ -396,18 +396,19 @@
 
   <main id="main-content">
 
-    <section class="section" style="position:relative;overflow:hidden;min-height:420px;display:flex;align-items:center;padding:64px 0;background:url('assets/images/tentang-hero-bg.jpg') right center/cover no-repeat;">
+    <section class="section" style="position:relative;overflow:hidden;min-height:420px;display:flex;align-items:center;padding:64px 0;">
+      <div class="katalog-hero__bg" style="position:absolute;inset:0;background:url('assets/images/tentang-hero-bg.jpg') right center/cover no-repeat;" aria-hidden="true"></div>
       <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(44,14,18,0.72) 0%,rgba(44,14,18,0.42) 55%,rgba(44,14,18,0.18) 100%);" aria-hidden="true"></div>
       <div class="container" style="position:relative;z-index:1;">
-        <div class="reveal-on-scroll" style="max-width:620px;">
-          <nav class="breadcrumb breadcrumb--left" aria-label="Breadcrumb" style="color:#F5E9E2;margin-bottom:14px;">
+        <div style="max-width:620px;">
+          <nav class="breadcrumb breadcrumb--left katalog-hero__crumb" aria-label="Breadcrumb" style="color:#F5E9E2;margin-bottom:14px;">
             <a href="/" style="color:#F5E9E2;">Beranda</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page" style="color:#C59B52;">Katalog</span>
           </nav>
-          <span style="display:inline-block;font-size:0.76rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C59B52;margin-bottom:10px;">KATALOG</span>
-          <h1 style="font-size:clamp(2.1rem,3.8vw,3.1rem);line-height:1.15;margin:0 0 16px;color:#FFFFFF;">Temukan Merchandise yang Tepat untuk Kebutuhanmu</h1>
-          <p style="font-size:1.04rem;line-height:1.75;color:#F5E9E2;margin:0;">Jelajahi berbagai pilihan merchandise custom berkualitas yang dapat disesuaikan dengan identitas perusahaan, komunitas, maupun kebutuhan acaramu.</p>
+          <span class="katalog-hero__label" style="display:inline-block;font-size:0.76rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C59B52;margin-bottom:10px;">KATALOG</span>
+          <h1 class="katalog-hero__title" style="font-size:clamp(2.1rem,3.8vw,3.1rem);line-height:1.15;margin:0 0 16px;color:#FFFFFF;">Temukan Merchandise yang Tepat untuk Kebutuhanmu</h1>
+          <p class="katalog-hero__desc" style="font-size:1.04rem;line-height:1.75;color:#F5E9E2;margin:0;">Jelajahi berbagai pilihan merchandise custom berkualitas yang dapat disesuaikan dengan identitas perusahaan, komunitas, maupun kebutuhan acaramu.</p>
         </div>
       </div>
     </section>

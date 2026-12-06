@@ -3175,3 +3175,45 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
     transform: none !important;
   }
 }
+
+/* =========================================================================
+   KATALOG HERO EDITORIAL REVEAL ANIMATIONS
+   ========================================================================= */
+@keyframes katalogHeroBgReveal {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes katalogHeroSlideUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.katalog-hero__bg {
+  animation: katalogHeroBgReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.katalog-hero__crumb {
+  opacity: 0;
+  animation: tentangHeroFade 0.45s ease 0.15s forwards;
+}
+.katalog-hero__label {
+  opacity: 0;
+  animation: tentangHeroFade 0.5s ease 0.25s forwards;
+}
+.katalog-hero__title {
+  opacity: 0;
+  animation: katalogHeroSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+}
+.katalog-hero__desc {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.52s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .katalog-hero__bg,
+  .katalog-hero__crumb,
+  .katalog-hero__label,
+  .katalog-hero__title,
+  .katalog-hero__desc {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
