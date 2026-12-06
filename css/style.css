@@ -3293,3 +3293,46 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
     transform: none !important;
   }
 }
+
+/* =========================================================================
+   CONTACT HERO SOFT FOCUS ANIMATIONS
+   ========================================================================= */
+@keyframes contactHeroBgSoft {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+.contact-hero__bg {
+  animation: contactHeroBgSoft 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.contact-hero__overlay {
+  opacity: 0;
+  animation: tentangHeroFade 1.1s ease-out 0.1s forwards;
+}
+.contact-hero__crumb {
+  opacity: 0;
+  animation: tentangHeroFade 0.5s ease 0.16s forwards;
+}
+.contact-hero__label {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.26s forwards;
+}
+.contact-hero__title {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+}
+.contact-hero__desc {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-hero__bg,
+  .contact-hero__overlay,
+  .contact-hero__crumb,
+  .contact-hero__label,
+  .contact-hero__title,
+  .contact-hero__desc {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
