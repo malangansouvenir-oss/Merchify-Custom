@@ -3125,3 +3125,53 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
   background-color: #F2E7DF !important;
   font-weight: 600;
 }
+
+/* =========================================================================
+   TENTANG KAMI HERO ENTRANCE ANIMATIONS (Slow Zoom + Staggered Fade-Up)
+   ========================================================================= */
+@keyframes tentangHeroZoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+@keyframes tentangHeroFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes tentangHeroFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tentang-hero__bg {
+  animation: tentangHeroZoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.tentang-hero__overlay {
+  animation: tentangHeroFade 0.9s ease forwards;
+}
+.tentang-hero__crumb {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+.tentang-hero__label {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+}
+.tentang-hero__title {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
+}
+.tentang-hero__desc {
+  opacity: 0;
+  animation: tentangHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tentang-hero__bg,
+  .tentang-hero__overlay,
+  .tentang-hero__crumb,
+  .tentang-hero__label,
+  .tentang-hero__title,
+  .tentang-hero__desc {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
