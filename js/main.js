@@ -291,3 +291,89 @@ document.querySelectorAll('.faq-list details, details.faq-item').forEach((el) =>
   );
   sections.forEach((sec) => observer.observe(sec));
 })();
+
+// Cara Order Interactive Stepper (Beranda)
+(() => {
+  const stepper = document.querySelector('[data-order-stepper]');
+  if (!stepper) return;
+
+  const steps = [
+    {
+      num: '01',
+      title: 'Pilih Produk',
+      desc: 'Tentukan jenis barang dan perkiraan jumlah yang dibutuhkan dari halaman Catalog.'
+    },
+    {
+      num: '02',
+      title: 'Kirim Logo & Diskusi',
+      desc: 'Kirim logo atau konsep acara lewat WhatsApp untuk pilih bahan dan teknik cetak.'
+    },
+    {
+      num: '03',
+      title: 'Cek Mockup & Deal',
+      desc: 'Pastikan tampilan preview desain, jumlah, dan estimasi pengerjaan sudah sesuai.'
+    },
+    {
+      num: '04',
+      title: 'Produksi & Kirim',
+      desc: 'Barang kami produksi, dicek kerapiannya, lalu dikirim ke alamat Anda.'
+    }
+  ];
+
+  const tabs = Array.from(stepper.querySelectorAll('.order-stepper__tab'));
+  const body = document.getElementById('order-step-body');
+  const numEl = document.getElementById('order-step-num');
+  const progressEl = document.getElementById('order-step-progress');
+  const titleEl = document.getElementById('order-step-title');
+  const descEl = document.getElementById('order-step-desc');
+  const prevBtn = document.getElementById('order-prev');
+  const nextBtn = document.getElementById('order-next');
+  const ctaBtn = document.getElementById('order-cta');
+  let current = 0;
+
+  const renderStep = (index) => {
+    current = Math.max(0, Math.min(steps.length - 1, index));
+    const step = steps[current];
+
+    tabs.forEach((tab, i) => {
+      const isActive = i === current;
+      tab.classList.toggle('is-active', isActive);
+      tab.classList.toggle('is-completed', i < current);
+      tab.setAttribute('aria-selected', String(isActive));
+    });
+
+    if (body) body.classList.add('is-switching');
+    window.setTimeout(() => {
+      if (numEl) numEl.textContent = step.num;
+      if (progressEl) progressEl.textContent = `Langkah ${current + 1} dari ${steps.length}`;
+      if (titleEl) titleEl.textContent = step.title;
+      if (descEl) descEl.textContent = step.desc;
+      if (body) body.classList.remove('is-switching');
+    }, 120);
+
+    if (prevBtn) prevBtn.disabled = current === 0;
+    const isLast = current === steps.length - 1;
+    if (nextBtn) nextBtn.classList.toggle('is-hidden', isLast);
+    if (ctaBtn) ctaBtn.classList.toggle('is-hidden', !isLast);
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => renderStep(i));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = (i + 1) % steps.length;
+        tabs[next].focus();
+        renderStep(next);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = (i - 1 + steps.length) % steps.length;
+        tabs[prev].focus();
+        renderStep(prev);
+      }
+    });
+  });
+
+  if (prevBtn) prevBtn.addEventListener('click', () => renderStep(current - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => renderStep(current + 1));
+})();

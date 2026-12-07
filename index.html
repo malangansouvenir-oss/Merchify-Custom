@@ -469,27 +469,49 @@
           <p>Empat langkah sederhana dari diskusi awal sampai barang tiba di lokasi Anda.</p>
         </div>
 
-        <div class="grid-4">
-          <article class="card step-card reveal">
-            <span class="step-number">01</span>
-            <h3>Pilih Produk</h3>
-            <p>Tentukan jenis barang dan perkiraan jumlah yang dibutuhkan dari halaman Catalog.</p>
-          </article>
-          <article class="card step-card reveal">
-            <span class="step-number">02</span>
-            <h3>Kirim Logo &amp; Diskusi</h3>
-            <p>Kirim logo atau konsep acara lewat WhatsApp untuk pilih bahan dan teknik cetak.</p>
-          </article>
-          <article class="card step-card reveal">
-            <span class="step-number">03</span>
-            <h3>Cek Mockup &amp; Deal</h3>
-            <p>Pastikan tampilan preview desain, jumlah, dan estimasi pengerjaan sudah sesuai.</p>
-          </article>
-          <article class="card step-card reveal">
-            <span class="step-number">04</span>
-            <h3>Produksi &amp; Kirim</h3>
-            <p>Barang kami produksi, dicek kerapiannya, lalu dikirim ke alamat Anda.</p>
-          </article>
+        <div class="order-stepper reveal" data-order-stepper>
+          <div class="order-stepper__tabs" role="tablist" aria-label="Tahapan Cara Memesan">
+            <button type="button" class="order-stepper__tab is-active" role="tab" aria-selected="true" data-step-index="0">
+              <span class="order-stepper__num">01</span>
+              <span class="order-stepper__label">Pilih Produk</span>
+            </button>
+            <button type="button" class="order-stepper__tab" role="tab" aria-selected="false" data-step-index="1">
+              <span class="order-stepper__num">02</span>
+              <span class="order-stepper__label">Kirim Logo &amp; Diskusi</span>
+            </button>
+            <button type="button" class="order-stepper__tab" role="tab" aria-selected="false" data-step-index="2">
+              <span class="order-stepper__num">03</span>
+              <span class="order-stepper__label">Cek Mockup &amp; Deal</span>
+            </button>
+            <button type="button" class="order-stepper__tab" role="tab" aria-selected="false" data-step-index="3">
+              <span class="order-stepper__num">04</span>
+              <span class="order-stepper__label">Produksi &amp; Kirim</span>
+            </button>
+          </div>
+
+          <div class="order-stepper__panel" role="tabpanel" aria-live="polite">
+            <div class="order-stepper__panel-body" id="order-step-body">
+              <div class="order-stepper__badge-row">
+                <span class="order-stepper__big-num" id="order-step-num">01</span>
+                <span class="order-stepper__progress" id="order-step-progress">Langkah 1 dari 4</span>
+              </div>
+              <h3 id="order-step-title">Pilih Produk</h3>
+              <p id="order-step-desc">Tentukan jenis barang dan perkiraan jumlah yang dibutuhkan dari halaman Catalog.</p>
+            </div>
+
+            <div class="order-stepper__actions">
+              <button type="button" id="order-prev" class="btn btn-secondary btn-sm" disabled>
+                <span>&larr; Sebelumnya</span>
+              </button>
+              <button type="button" id="order-next" class="btn btn-primary btn-sm">
+                <span>Selanjutnya &rarr;</span>
+              </button>
+              <a id="order-cta" class="btn btn-primary btn-sm is-hidden" href="https://wa.me/6282131087971?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20merchandise%20custom.%20Bisa%20mendapatkan%20informasi%20produk%20dan%20harga%3F" target="_blank" rel="noopener noreferrer" data-wa-product="">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>Konsultasi Sekarang</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

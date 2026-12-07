@@ -4089,6 +4089,173 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
 }
 
 /* =========================================================================
+   CARA ORDER — INTERACTIVE STEPPER (BERANDA)
+   ========================================================================= */
+.order-stepper {
+  max-width: 920px;
+  margin: 0 auto;
+}
+.order-stepper__tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.order-stepper__tabs::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 12%;
+  right: 12%;
+  height: 1.5px;
+  background-color: #E2D6C8;
+  z-index: 0;
+}
+.order-stepper__tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+.order-stepper__num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  background-color: var(--cream);
+  border: 1.5px solid #E2D6C8;
+  color: var(--text-dark);
+  transition: all 0.25s ease;
+}
+.order-stepper__label {
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.order-stepper__tab.is-completed .order-stepper__num {
+  background-color: #F4ECE1;
+  border-color: #C59B52;
+  color: #6B1D2F;
+}
+.order-stepper__tab.is-active {
+  color: var(--accent-dark);
+}
+.order-stepper__tab.is-active .order-stepper__num {
+  background-color: #6B1D2F;
+  border-color: #6B1D2F;
+  color: #FAF6F0;
+  box-shadow: 0 6px 16px rgba(107, 29, 47, 0.2);
+}
+.order-stepper__tab.is-active .order-stepper__label {
+  font-weight: 700;
+}
+.order-stepper__panel {
+  background-color: var(--cream);
+  border: 1px solid #E2D6C8;
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+}
+.order-stepper__panel-body {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.order-stepper__panel-body.is-switching {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.order-stepper__badge-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.order-stepper__big-num {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #C59B52;
+}
+.order-stepper__progress {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.order-stepper__panel h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  margin: 0 0 10px;
+  color: var(--text-dark);
+}
+.order-stepper__panel p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-gray);
+  margin: 0;
+  max-width: 660px;
+}
+.order-stepper__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid #E2D6C8;
+}
+.order-stepper__actions .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (max-width: 640px) {
+  .order-stepper__tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .order-stepper__tabs::before {
+    display: none;
+  }
+  .order-stepper__tab {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid #E2D6C8;
+    border-radius: 12px;
+    background-color: var(--cream);
+  }
+  .order-stepper__tab.is-active {
+    border-color: #6B1D2F;
+    background-color: #FAF6F0;
+  }
+  .order-stepper__num {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .order-stepper__label {
+    font-size: 0.78rem;
+  }
+  .order-stepper__panel {
+    padding: 22px 18px;
+  }
+}
+
+/* =========================================================================
    MOBILE NAVIGATION BUTTON BAR (<= 960px, desktop untouched)
    ========================================================================= */
 @media (min-width: 961px) {
