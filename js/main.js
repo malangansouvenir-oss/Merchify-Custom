@@ -378,12 +378,42 @@ document.querySelectorAll('.faq-list details, details.faq-item').forEach((el) =>
   if (nextBtn) nextBtn.addEventListener('click', () => renderStep(current + 1));
 })();
 
-// Galeri Saka Lightbox (Beranda)
+// Galeri Saka Dynamic Renderer & Lightbox (Beranda)
 (() => {
-  const items = Array.from(document.querySelectorAll('[data-gallery-item]'));
+  const container = document.querySelector('[data-gallery-container]');
   const lb = document.getElementById('home-gallery-lightbox');
-  if (items.length === 0 || !lb) return;
+  const data = Array.isArray(window.SAKA_GALLERY_DATA) ? window.SAKA_GALLERY_DATA : [];
+  if (!container || data.length === 0) return;
 
+  data.forEach((entry, idx) => {
+    const variant = (idx % 8) + 1;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `editorial-gallery__item editorial-gallery__item--${variant} reveal is-visible`;
+    btn.setAttribute('data-gallery-item', '');
+    btn.dataset.index = String(idx);
+    btn.dataset.src = entry.image || '';
+    btn.dataset.caption = entry.description || entry.title || '';
+    btn.setAttribute('aria-label', `Perbesar foto ${entry.title || entry.alt || 'Galeri Saka'}`);
+
+    const img = document.createElement('img');
+    img.src = entry.image || '';
+    img.alt = entry.alt || entry.title || 'Foto Galeri Saka';
+    img.loading = 'lazy';
+    img.addEventListener('error', () => {
+      btn.remove();
+    });
+
+    const caption = document.createElement('span');
+    caption.className = 'editorial-gallery__caption';
+    caption.textContent = entry.title || '';
+
+    btn.appendChild(img);
+    if (entry.title) btn.appendChild(caption);
+    container.appendChild(btn);
+  });
+
+  if (!lb) return;
   const imgEl = document.getElementById('gallery-lb-img');
   const capEl = document.getElementById('gallery-lb-caption');
   const closeBtn = document.getElementById('gallery-lb-close');
@@ -392,7 +422,11 @@ document.querySelectorAll('.faq-list details, details.faq-item').forEach((el) =>
   let activeIdx = 0;
   let touchStartX = 0;
 
+  const getItems = () => Array.from(container.querySelectorAll('[data-gallery-item]'));
+
   const show = (idx) => {
+    const items = getItems();
+    if (items.length === 0) return;
     activeIdx = (idx + items.length) % items.length;
     const item = items[activeIdx];
     if (imgEl) {
@@ -409,7 +443,14 @@ document.querySelectorAll('.faq-list details, details.faq-item').forEach((el) =>
     document.body.style.overflow = '';
   };
 
-  items.forEach((btn, idx) => btn.addEventListener('click', () => show(idx)));
+  container.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-gallery-item]');
+    if (!btn) return;
+    const items = getItems();
+    const idx = items.indexOf(btn);
+    if (idx !== -1) show(idx);
+  });
+
   if (closeBtn) closeBtn.addEventListener('click', close);
   if (prevBtn) prevBtn.addEventListener('click', () => show(activeIdx - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => show(activeIdx + 1));
