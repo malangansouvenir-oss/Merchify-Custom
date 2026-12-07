@@ -3422,3 +3422,164 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
     transform: none !important;
   }
 }
+
+/* =========================================================================
+   KEBIJAKAN PRIVASI — EDITORIAL LAYOUT & TOC
+   ========================================================================= */
+.privacy-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+.privacy-toc {
+  position: sticky;
+  top: 104px;
+  padding-right: 16px;
+  border-right: 1px solid var(--border);
+}
+.privacy-toc__title {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin: 0 0 14px;
+}
+.privacy-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.privacy-toc__link {
+  display: block;
+  padding: 5px 0 5px 12px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  border-left: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+.privacy-toc__link:hover,
+.privacy-toc__link.is-active {
+  color: var(--accent-dark);
+  border-left-color: #C59B52;
+  font-weight: 600;
+}
+.privacy-toc-mobile {
+  display: none;
+  margin-bottom: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+}
+.privacy-toc-mobile summary {
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.privacy-toc-mobile summary::-webkit-details-marker {
+  display: none;
+}
+.privacy-toc-mobile__list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 16px 14px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 6px;
+}
+.privacy-toc-mobile__list a {
+  font-size: 0.88rem;
+  color: var(--text-gray);
+  padding: 3px 0;
+  display: block;
+}
+.privacy-content {
+  max-width: 720px;
+}
+.privacy-section {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 96px;
+}
+.privacy-section:first-child {
+  padding-top: 0;
+}
+.privacy-section:last-of-type {
+  border-bottom: none;
+}
+.privacy-section__num {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #C59B52;
+  margin-bottom: 6px;
+}
+.privacy-section h2 {
+  font-size: clamp(1.32rem, 2.2vw, 1.6rem);
+  margin: 0 0 12px;
+  color: var(--text-dark);
+}
+.privacy-section p,
+.privacy-section li {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--text-gray);
+}
+.privacy-section p + p,
+.privacy-section ul {
+  margin-top: 12px;
+}
+.privacy-section ul {
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+.privacy-cta {
+  margin-top: 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.privacy-cta__text h3 {
+  font-size: 1.25rem;
+  margin: 0 0 6px;
+}
+.privacy-cta__text p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-gray);
+  max-width: 460px;
+}
+@media (max-width: 900px) {
+  .privacy-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .privacy-toc {
+    display: none;
+  }
+  .privacy-toc-mobile {
+    display: block;
+  }
+  .privacy-content {
+    max-width: 100%;
+  }
+}

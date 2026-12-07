@@ -269,3 +269,25 @@ document.querySelectorAll('.faq-list details, details.faq-item').forEach((el) =>
     }
   });
 })();
+
+// Privacy Policy Active TOC Indicator
+(() => {
+  const tocLinks = document.querySelectorAll('.privacy-toc__link');
+  const sections = document.querySelectorAll('.privacy-section[id]');
+  if (tocLinks.length === 0 || sections.length === 0 || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          tocLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    },
+    { rootMargin: '-20% 0px -65% 0px' }
+  );
+  sections.forEach((sec) => observer.observe(sec));
+})();
