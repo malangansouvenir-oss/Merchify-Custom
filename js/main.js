@@ -377,3 +377,60 @@ document.querySelectorAll('.faq-list details, details.faq-item').forEach((el) =>
   if (prevBtn) prevBtn.addEventListener('click', () => renderStep(current - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => renderStep(current + 1));
 })();
+
+// Galeri Saka Lightbox (Beranda)
+(() => {
+  const items = Array.from(document.querySelectorAll('[data-gallery-item]'));
+  const lb = document.getElementById('home-gallery-lightbox');
+  if (items.length === 0 || !lb) return;
+
+  const imgEl = document.getElementById('gallery-lb-img');
+  const capEl = document.getElementById('gallery-lb-caption');
+  const closeBtn = document.getElementById('gallery-lb-close');
+  const prevBtn = document.getElementById('gallery-lb-prev');
+  const nextBtn = document.getElementById('gallery-lb-next');
+  let activeIdx = 0;
+  let touchStartX = 0;
+
+  const show = (idx) => {
+    activeIdx = (idx + items.length) % items.length;
+    const item = items[activeIdx];
+    if (imgEl) {
+      imgEl.src = item.dataset.src || '';
+      imgEl.alt = item.dataset.caption || 'Foto Galeri Saka';
+    }
+    if (capEl) capEl.textContent = item.dataset.caption || '';
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+  };
+
+  const close = () => {
+    lb.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  items.forEach((btn, idx) => btn.addEventListener('click', () => show(idx)));
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (prevBtn) prevBtn.addEventListener('click', () => show(activeIdx - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => show(activeIdx + 1));
+
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb) close();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(activeIdx - 1);
+    else if (e.key === 'ArrowRight') show(activeIdx + 1);
+  });
+
+  lb.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+
+  lb.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 45) show(dx > 0 ? activeIdx - 1 : activeIdx + 1);
+  }, { passive: true });
+})();
