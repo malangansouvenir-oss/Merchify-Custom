@@ -2943,8 +2943,66 @@ body:has(.hero--video) #ulasan-pembeli .reviews-form-card {
 }
 
 @media (max-width: 960px) {
-  .mega-dropdown {
-    display: none;
+  .nav-item--mega {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .nav-item--mega > .nav-link {
+    flex: 1 1 auto;
+  }
+  .nav-mega-toggle {
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
+    border-radius: 8px;
+  }
+  .nav-item--mega .mega-dropdown {
+    position: static;
+    transform: none;
+    width: 100%;
+    min-width: 0;
+    box-shadow: none;
+    border: none;
+    border-left: 2px solid #C59B52;
+    border-radius: 0;
+    background: transparent;
+    padding: 0 0 0 14px;
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.25s ease;
+  }
+  .nav-item--mega.is-open .mega-dropdown {
+    display: block;
+    max-height: 560px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    padding: 6px 0 10px 14px;
+  }
+  .nav-item--mega .mega-dropdown__grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .nav-item--mega .mega-dropdown__col h4 {
+    font-size: 0.72rem;
+    margin-bottom: 4px;
+    color: #C59B52;
+  }
+  .nav-item--mega .mega-dropdown__col ul {
+    gap: 2px;
+  }
+  .nav-item--mega .mega-dropdown__col a {
+    display: block;
+    padding: 6px 0;
+    font-size: 0.92rem;
+    color: var(--text-dark);
   }
 }
 
