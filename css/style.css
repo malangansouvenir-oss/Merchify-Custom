@@ -3805,12 +3805,14 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
     pointer-events: none;
   }
   .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 16px;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px 14px !important;
+    width: 100%;
   }
   .footer-brand,
   .footer-col--contact {
-    grid-column: 1 / -1;
+    grid-column: 1 / -1 !important;
   }
   .footer-brand p {
     max-width: 420px;
