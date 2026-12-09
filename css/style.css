@@ -4605,6 +4605,105 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
 }
 
 /* =========================================================================
+   MOBILE BOTTOM SHEET PICKER FOR #review-product (BERANDA)
+   ========================================================================= */
+.review-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  background-color: rgba(24, 10, 14, 0.56);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.review-sheet-backdrop.is-open {
+  opacity: 1;
+}
+.review-sheet-backdrop[hidden] {
+  display: none;
+}
+.review-sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 68vh;
+  background-color: var(--cream);
+  border-top: 1px solid #E2D6C8;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -12px 36px rgba(44, 14, 18, 0.18);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(24px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.review-sheet-backdrop.is-open .review-sheet {
+  transform: translateY(0);
+}
+.review-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid #E2D6C8;
+}
+.review-sheet__title {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+}
+.review-sheet__close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #E2D6C8;
+  background-color: var(--white);
+  color: var(--text-dark);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.review-sheet__list {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 14px 18px;
+  display: grid;
+  gap: 6px;
+}
+.review-sheet__option {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background-color: var(--white);
+  color: var(--text-dark);
+  font-size: 0.94rem;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.review-sheet__option.is-selected {
+  background-color: #6B1D2F;
+  border-color: #6B1D2F;
+  color: #FAF6F0;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-sheet-backdrop,
+  .review-sheet {
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
    MOBILE NAVIGATION BUTTON BAR (<= 960px, desktop untouched)
    ========================================================================= */
 @media (min-width: 961px) {

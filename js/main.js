@@ -547,3 +547,110 @@ document.querySelectorAll('.faq-list details, details.faq-item').forEach((el) =>
     container.appendChild(card);
   });
 })();
+
+// Mobile Bottom Sheet Picker for #review-product
+(() => {
+  const selectEl = document.getElementById('review-product');
+  if (!selectEl) return;
+
+  const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
+  let backdrop = null;
+
+  const closeSheet = () => {
+    if (!backdrop) return;
+    backdrop.classList.remove('is-open');
+    document.body.style.overflow = '';
+    window.setTimeout(() => {
+      if (backdrop) backdrop.hidden = true;
+    }, 220);
+  };
+
+  const buildSheet = () => {
+    if (backdrop) return backdrop;
+    backdrop = document.createElement('div');
+    backdrop.id = 'review-product-sheet';
+    backdrop.className = 'review-sheet-backdrop';
+    backdrop.hidden = true;
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-label', 'Pilih Produk');
+
+    const sheet = document.createElement('div');
+    sheet.className = 'review-sheet';
+
+    const header = document.createElement('div');
+    header.className = 'review-sheet__header';
+
+    const title = document.createElement('h3');
+    title.className = 'review-sheet__title';
+    title.textContent = 'Pilih Produk';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'review-sheet__close';
+    closeBtn.setAttribute('aria-label', 'Tutup pilihan produk');
+    closeBtn.innerHTML = '&times;';
+    closeBtn.addEventListener('click', closeSheet);
+
+    header.appendChild(title);
+    header.appendChild(closeBtn);
+
+    const list = document.createElement('div');
+    list.className = 'review-sheet__list';
+
+    Array.from(selectEl.options).forEach((opt) => {
+      if (!opt.value) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'review-sheet__option';
+      btn.dataset.value = opt.value;
+      btn.textContent = opt.textContent;
+      btn.addEventListener('click', () => {
+        selectEl.value = opt.value;
+        selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+        closeSheet();
+      });
+      list.appendChild(btn);
+    });
+
+    sheet.appendChild(header);
+    sheet.appendChild(list);
+    backdrop.appendChild(sheet);
+    document.body.appendChild(backdrop);
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSheet();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop && !backdrop.hidden) closeSheet();
+    });
+
+    return backdrop;
+  };
+
+  const openSheet = () => {
+    const el = buildSheet();
+    const currentVal = selectEl.value;
+    el.querySelectorAll('.review-sheet__option').forEach((btn) => {
+      btn.classList.toggle('is-selected', btn.dataset.value === currentVal);
+    });
+    el.hidden = false;
+    document.body.style.overflow = 'hidden';
+    window.requestAnimationFrame(() => el.classList.add('is-open'));
+  };
+
+  selectEl.addEventListener('mousedown', (e) => {
+    if (!isMobile()) return;
+    e.preventDefault();
+    selectEl.blur();
+    openSheet();
+  });
+
+  selectEl.addEventListener('touchstart', (e) => {
+    if (!isMobile()) return;
+    e.preventDefault();
+    selectEl.blur();
+    openSheet();
+  }, { passive: false });
+})();
