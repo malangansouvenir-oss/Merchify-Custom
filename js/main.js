@@ -475,3 +475,75 @@ document.querySelectorAll('.faq-list details, details.faq-item').forEach((el) =>
     if (Math.abs(dx) > 45) show(dx > 0 ? activeIdx - 1 : activeIdx + 1);
   }, { passive: true });
 })();
+
+// Testimoni Pelanggan Dynamic Renderer (Beranda)
+(() => {
+  const container = document.querySelector('[data-testimonials-container]');
+  const raw = Array.isArray(window.SAKA_TESTIMONIALS_DATA) ? window.SAKA_TESTIMONIALS_DATA : [];
+  if (!container || raw.length === 0) return;
+
+  const items = raw
+    .filter((item) => item && item.isActive !== false)
+    .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+  items.forEach((item, idx) => {
+    const variant = (idx % 6) + 1;
+    const card = document.createElement('article');
+    card.className = `testimonial-card testimonial-card--${variant} reveal is-visible`;
+
+    const media = document.createElement('div');
+    media.className = 'testimonial-card__media';
+    const img = document.createElement('img');
+    img.src = item.productImage || '';
+    img.alt = `${item.productName || 'Produk'} - ${item.customerName || 'Pelanggan Saka'}`;
+    img.loading = 'lazy';
+    media.appendChild(img);
+
+    const body = document.createElement('div');
+    body.className = 'testimonial-card__body';
+
+    const quote = document.createElement('span');
+    quote.className = 'testimonial-card__quote-mark';
+    quote.setAttribute('aria-hidden', 'true');
+    quote.textContent = '“';
+    body.appendChild(quote);
+
+    const review = document.createElement('p');
+    review.className = 'testimonial-card__review';
+    review.textContent = item.review || '';
+    body.appendChild(review);
+
+    if (typeof item.rating === 'number' && item.rating > 0) {
+      const stars = document.createElement('div');
+      stars.className = 'testimonial-card__stars';
+      stars.setAttribute('aria-label', `${item.rating} dari 5 bintang`);
+      stars.textContent = '★'.repeat(Math.min(5, item.rating));
+      body.appendChild(stars);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'testimonial-card__meta';
+
+    const customer = document.createElement('h3');
+    customer.className = 'testimonial-card__customer';
+    customer.textContent = item.customerName || '';
+    meta.appendChild(customer);
+
+    const product = document.createElement('p');
+    product.className = 'testimonial-card__product';
+    product.textContent = item.productName || '';
+    meta.appendChild(product);
+
+    if (item.productDescription) {
+      const desc = document.createElement('p');
+      desc.className = 'testimonial-card__desc';
+      desc.textContent = item.productDescription;
+      meta.appendChild(desc);
+    }
+
+    body.appendChild(meta);
+    card.appendChild(media);
+    card.appendChild(body);
+    container.appendChild(card);
+  });
+})();

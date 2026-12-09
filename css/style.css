@@ -4422,6 +4422,189 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
 }
 
 /* =========================================================================
+   TESTIMONI PELANGGAN — EDITORIAL MASONRY (DESKTOP) & 2-COL GRID (MOBILE)
+   ========================================================================= */
+.testimonials-masonry {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.testimonial-card {
+  background-color: var(--cream);
+  border: 1px solid #E2D6C8;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+@media (hover: hover) {
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(44, 14, 18, 0.08);
+  }
+  .testimonial-card:hover .testimonial-card__media img {
+    transform: scale(1.04);
+  }
+}
+.testimonial-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--white);
+}
+.testimonial-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.testimonial-card__body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.testimonial-card__quote-mark {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  line-height: 0.7;
+  color: #C59B52;
+  margin-bottom: 8px;
+  display: block;
+}
+.testimonial-card__review {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--text-dark);
+  margin: 0 0 14px;
+  flex-grow: 1;
+}
+.testimonial-card__stars {
+  color: #C59B52;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.testimonial-card__meta {
+  padding-top: 12px;
+  border-top: 1px solid #E2D6C8;
+}
+.testimonial-card__customer {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 2px;
+}
+.testimonial-card__product {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #6B1D2F;
+  margin: 0 0 4px;
+}
+.testimonial-card__desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Asymmetric Desktop Editorial Masonry */
+.testimonial-card--1 { grid-column: 1 / span 5; grid-row: 1 / span 2; transition-delay: 0.04s; }
+.testimonial-card--1 .testimonial-card__media { aspect-ratio: 16 / 11; }
+.testimonial-card--2 { grid-column: 6 / span 4; grid-row: 1; transition-delay: 0.1s; }
+.testimonial-card--3 { grid-column: 10 / span 3; grid-row: 1; transition-delay: 0.16s; }
+.testimonial-card--4 { grid-column: 6 / span 3; grid-row: 2; transition-delay: 0.22s; }
+.testimonial-card--5 { grid-column: 9 / span 4; grid-row: 2; transition-delay: 0.28s; }
+.testimonial-card--6 { grid-column: 1 / span 12; transition-delay: 0.34s; }
+@media (min-width: 901px) {
+  .testimonial-card--6 {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+  .testimonial-card--6 .testimonial-card__media {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 768px) {
+  .testimonials-masonry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .testimonial-card--1,
+  .testimonial-card--2,
+  .testimonial-card--3,
+  .testimonial-card--4,
+  .testimonial-card--5,
+  .testimonial-card--6 {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* Mobile: Compact 2-Column Grid */
+@media (max-width: 767px) {
+  .testimonials-masonry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .testimonial-card--1,
+  .testimonial-card--2,
+  .testimonial-card--3,
+  .testimonial-card--4,
+  .testimonial-card--5,
+  .testimonial-card--6 {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .testimonial-card {
+    border-radius: 12px;
+  }
+  .testimonial-card__media {
+    aspect-ratio: 4 / 3;
+  }
+  .testimonial-card__body {
+    padding: 10px;
+  }
+  .testimonial-card__quote-mark {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+  .testimonial-card__review {
+    font-size: 0.76rem;
+    line-height: 1.45;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .testimonial-card__stars {
+    font-size: 0.72rem;
+    margin-bottom: 6px;
+  }
+  .testimonial-card__customer {
+    font-size: 0.82rem;
+  }
+  .testimonial-card__product {
+    font-size: 0.72rem;
+  }
+  .testimonial-card__desc {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card,
+  .testimonial-card__media img {
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
    MOBILE NAVIGATION BUTTON BAR (<= 960px, desktop untouched)
    ========================================================================= */
 @media (min-width: 961px) {
