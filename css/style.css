@@ -3788,7 +3788,22 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
     max-width: 100%;
   }
 
-  /* Footer */
+  /* Footer — Editorial Luxury Mobile Layout */
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+  }
+  .site-footer::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    bottom: -40px;
+    width: 160px;
+    height: 160px;
+    border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+    background: radial-gradient(circle, rgba(197, 155, 82, 0.16) 0%, transparent 70%);
+    pointer-events: none;
+  }
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 16px;
@@ -3801,32 +3816,79 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
     max-width: 420px;
     font-size: 0.88rem;
   }
+  .footer-col--nav {
+    border-right: 1px solid rgba(245, 233, 226, 0.16);
+    padding-right: 12px;
+  }
+  .footer-col h3 {
+    position: relative;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .footer-col h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 28px;
+    height: 2px;
+    background-color: #C59B52;
+  }
   .footer-links a {
     display: inline-block;
     padding: 4px 0;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
   }
   .footer-desktop-contact {
     display: none;
   }
   .footer-mobile-cta {
-    display: block;
-    background: rgba(250, 246, 240, 0.08);
-    border: 1px solid rgba(197, 155, 82, 0.35);
-    border-radius: 16px;
-    padding: 20px 18px;
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(197, 155, 82, 0.32);
+    border-radius: 18px;
+    padding: 16px;
     margin-bottom: 20px;
   }
+  .footer-mobile-cta__media {
+    width: 96px;
+    height: 112px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--cream);
+  }
+  .footer-mobile-cta__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
   .footer-mobile-cta h3 {
-    font-size: 1.18rem;
+    font-size: 1.05rem;
+    line-height: 1.25;
     margin: 0 0 6px;
+    padding-bottom: 0;
     color: #FAF6F0;
   }
+  .footer-mobile-cta h3::after {
+    display: none;
+  }
   .footer-mobile-cta p {
-    font-size: 0.88rem;
-    line-height: 1.55;
+    font-size: 0.8rem;
+    line-height: 1.45;
     color: #F5E9E2;
-    margin: 0 0 14px;
+    margin: 0 0 12px;
+  }
+  .footer-mobile-cta__btn {
+    background-color: #E7D7C1 !important;
+    color: #2C0E12 !important;
+    border-color: #E7D7C1 !important;
+    font-weight: 600;
+    width: 100%;
+    justify-content: center;
   }
   .footer-bottom {
     flex-direction: column;
