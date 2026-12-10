@@ -531,11 +531,15 @@ body.page-home .site-header:not(.is-scrolled) .menu-toggle {
 
 @media (max-width: 767px) {
   .hero--video {
-    min-height: 100vh;
+    height: 100vh;
+    height: 100svh;
+    height: 100dvh;
     min-height: 100svh;
-    padding-bottom: 84px;
+    padding-bottom: 92px;
   }
   .hero-bg-video {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center center;
   }
@@ -3745,12 +3749,6 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
   }
 
   /* Hero Sections */
-  .hero--video {
-    min-height: 100vh;
-    min-height: 100svh;
-    min-height: 100dvh;
-    padding-bottom: 92px;
-  }
   .hero .hero-content > p,
   .page-hero p,
   .tentang-hero__desc,
