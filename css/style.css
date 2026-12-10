@@ -3746,7 +3746,10 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
 
   /* Hero Sections */
   .hero--video {
-    min-height: 460px;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding-bottom: 92px;
   }
   .hero .hero-content > p,
   .page-hero p,
