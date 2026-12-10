@@ -531,12 +531,12 @@ body.page-home .site-header:not(.is-scrolled) .menu-toggle {
 
 @media (max-width: 640px) {
   .hero--video {
-    min-height: 400px;
+    min-height: 500px;
     padding-bottom: 52px;
   }
   .hero-bg-video {
     object-fit: cover;
-    object-position: center 42%;
+    object-position: center center;
   }
 }
 

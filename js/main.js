@@ -94,11 +94,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. Hero Background Video Autoplay, Readiness & Pause/Play Toggle
+  // 4. Hero Background Video Responsive Source, Autoplay & Pause/Play Toggle
   const heroVideo = document.getElementById("hero-bg-video");
   const heroVideoToggle = document.getElementById("hero-video-toggle");
   if (heroVideo && heroVideoToggle) {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mobileMq = window.matchMedia("(max-width: 767px)");
     const syncToggleUi = (isPaused) => {
       heroVideoToggle.textContent = isPaused ? "Putar Video" : "Jeda Video";
       heroVideoToggle.setAttribute("aria-pressed", isPaused ? "true" : "false");
@@ -119,16 +120,26 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
+    const applyResponsiveVideoSource = () => {
+      const desktopSrc = heroVideo.dataset.srcDesktop || "assets/videos/hero-intro.mp4";
+      const mobileSrc = heroVideo.dataset.srcMobile || desktopSrc;
+      const targetSrc = mobileMq.matches ? mobileSrc : desktopSrc;
+      if (heroVideo.getAttribute("src") === targetSrc) return;
+      heroVideo.setAttribute("src", targetSrc);
+      heroVideo.load();
+      if (!prefersReduced) {
+        heroVideo.addEventListener("canplay", tryAutoplay, { once: true });
+      }
+    };
+
+    applyResponsiveVideoSource();
+    if (typeof mobileMq.addEventListener === "function") {
+      mobileMq.addEventListener("change", applyResponsiveVideoSource);
+    }
+
     if (prefersReduced) {
       heroVideo.pause();
       syncToggleUi(true);
-    } else {
-      if (heroVideo.readyState >= 2) {
-        tryAutoplay();
-      } else {
-        heroVideo.addEventListener("loadeddata", tryAutoplay, { once: true });
-        heroVideo.addEventListener("canplay", tryAutoplay, { once: true });
-      }
     }
 
     heroVideoToggle.addEventListener("click", () => {
