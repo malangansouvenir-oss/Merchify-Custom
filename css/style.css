@@ -529,10 +529,11 @@ body.page-home .site-header:not(.is-scrolled) .menu-toggle {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .hero--video {
-    min-height: 500px;
-    padding-bottom: 52px;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-bottom: 84px;
   }
   .hero-bg-video {
     object-fit: cover;
