@@ -4952,36 +4952,58 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
 }
 
 /* =========================================================================
-   HOME PILIHAN MERCHANDISE — SHOWCASE GRID (4 DESKTOP, 2 TABLET & MOBILE)
+   HOME PILIHAN MERCHANDISE & KATALOG — SHOWCASE GRID (4 DESKTOP, 2 TABLET & MOBILE)
    ========================================================================= */
-.home-products-showcase {
+.home-products-showcase,
+#catalog-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
-.home-showcase-card {
+.home-showcase-card,
+#catalog-grid > * {
   min-width: 0;
   width: 100%;
 }
 @media (max-width: 1023px) {
-  .home-products-showcase {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+  .home-products-showcase,
+  #catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
   }
 }
 @media (max-width: 767px) {
-  .home-products-showcase {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+  .home-products-showcase,
+  #catalog-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
   }
-  .home-showcase-card .about-showcase__body {
+  .home-showcase-card .about-showcase__body,
+  #catalog-grid .product-card {
     padding: 10px;
   }
-  .home-showcase-card .about-showcase__body h3 {
+  #catalog-grid .product-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  #catalog-grid .product-card__media {
+    margin-bottom: 8px;
+    border-radius: 10px;
+  }
+  #catalog-grid .badge {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+  .home-showcase-card .about-showcase__body h3,
+  #catalog-grid .product-card h3 {
     font-size: 0.9rem;
     line-height: 1.3;
   }
-  .home-showcase-card .about-showcase__body p {
+  .home-showcase-card .about-showcase__body p,
+  #catalog-grid .product-card__desc {
     font-size: 0.74rem;
     line-height: 1.4;
     display: -webkit-box;
@@ -4989,12 +5011,15 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .home-showcase-card .product-card__actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .home-showcase-card .product-card__actions,
+  #catalog-grid .product-card__actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
     gap: 6px;
+    margin-top: auto;
   }
-  .home-showcase-card .product-card__actions .btn {
+  .home-showcase-card .product-card__actions .btn,
+  #catalog-grid .product-card__actions .btn {
     padding: 7px 4px;
     font-size: 0.72rem;
     min-height: 36px;
