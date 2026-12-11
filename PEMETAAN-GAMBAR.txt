@@ -1,0 +1,53 @@
+PEMETAAN 24 PRODUK KATALOG SAKA
+
+01. Tumbler Stainless Custom
+    assets/images/tumbler-stainless-custom.jpg
+02. Tote Bag Kanvas Custom
+    assets/images/totebag-kanvas-custom.jpg
+03. Mug Keramik Custom
+    assets/images/mug-custom.jpg
+04. Kaos Cotton Combed Custom
+    assets/images/kaos-custom.jpg
+05. Lanyard & ID Card Holder Custom
+    assets/images/lanyard-custom.jpg
+06. Notebook Hardcover A5 Custom
+    assets/images/notebook-custom.jpg
+07. Pulpen Metal Grafir Custom
+    assets/images/pulpen-custom.jpg
+08. Gift Set Eksklusif Custom
+    assets/images/giftset-custom.jpg
+09. Paket Seminar Kit Lengkap
+    assets/images/paket-seminar-kit-custom.jpg
+10. Corporate Welcome Kit Custom
+    assets/images/welcome-kit-desk.jpg
+11. Tumbler Sport Minimalis Custom
+    assets/images/tumbler-matte-custom.jpg
+12. Tote Bag Seminar Custom
+    assets/images/totebag-blacu-custom.jpg
+13. Tumbler LED Temperatur Custom
+    assets/images/tumbler-led-custom.jpg
+14. Tumbler Travel Handle Custom
+    assets/images/tumbler-travel-custom.jpg
+15. Tote Bag Kanvas Resleting Custom
+    assets/images/totebag-resleting-custom.jpg
+16. Goodie Bag Spunbond Seminar
+    assets/images/goodiebag-spunbond-custom.jpg
+17. Mug Enamel Custom
+    assets/images/mug-enamel-custom.jpg
+18. Mug Keramik Minimalis Kantor
+    assets/images/mug-minimalis-custom.jpg
+19. Kaos Polo Shirt Bordir Custom
+    assets/images/polo-custom.jpg
+20. Kaos Gathering & Komunitas Custom
+    assets/images/kaos-gathering-custom.jpg
+21. Lanyard Corporate & Card Holder
+    assets/images/lanyard-corporate-custom.jpg
+22. Notebook Spiral A5 Custom
+    assets/images/notebook-spiral-custom.jpg
+23. Pulpen Promosi & Seminar Custom
+    assets/images/pulpen-seminar-custom.jpg
+24. Gift Set Tumbler & Notebook VIP
+    assets/images/tumbler-custom.jpg
+
+Catatan: delapan foto produk yang telah disetujui dipertahankan.
+Seluruh path diverifikasi tersedia di gambar-katalog.zip.

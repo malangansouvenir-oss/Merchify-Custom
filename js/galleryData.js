@@ -1,95 +1,93 @@
 // Data Terpusat Galeri Saka (Beranda)
-// Untuk menambah foto baru:
-// 1. Simpan file foto (JPG/JPEG/PNG/WebP) ke folder: assets/images/gallery/
-// 2. Tambahkan objek baru ke dalam array window.SAKA_GALLERY_DATA di bawah ini.
+// Setiap item menampilkan satu produk individual yang fokus dan detail.
 
 window.SAKA_GALLERY_DATA = [
   {
     id: 1,
     image: "assets/images/giftset-custom.jpg",
     title: "Gift Set Eksklusif",
-    description: "Gift Set Eksklusif Custom untuk Klien & Perusahaan",
+    description: "Gift Set Eksklusif Custom dalam hardbox elegan untuk klien & perusahaan",
     category: "Gift Set",
-    alt: "Gift Set Eksklusif Custom untuk Klien dan Perusahaan"
+    alt: "Gift Set Eksklusif Custom dalam hardbox elegan"
   },
   {
     id: 2,
-    image: "assets/images/corporate-merch.jpg",
-    title: "Corporate Kit",
-    description: "Paket Merchandise Corporate & Onboarding Kit",
-    category: "Corporate",
-    alt: "Paket Merchandise Corporate dan Onboarding Kit"
+    image: "assets/images/tumbler-stainless-custom.jpg",
+    title: "Tumbler Stainless Custom",
+    description: "Tumbler stainless steel double-wall dengan finishing presisi",
+    category: "Tumbler",
+    alt: "Tumbler stainless steel double-wall custom"
   },
   {
     id: 3,
-    image: "assets/images/branding-kit.jpg",
-    title: "Branding Kit",
-    description: "Detail Cetak & Branding Kit Custom",
-    category: "Branding",
-    alt: "Detail Cetak dan Branding Kit Custom"
+    image: "assets/images/totebag-kanvas-custom.jpg",
+    title: "Tote Bag Kanvas Custom",
+    description: "Tote bag berbahan kanvas tebal dengan jahitan rapi",
+    category: "Tote Bag",
+    alt: "Tote bag berbahan kanvas tebal custom"
   },
   {
     id: 4,
-    image: "assets/images/event-souvenir.jpg",
-    title: "Event & Seminar Kit",
-    description: "Souvenir Event & Seminar Kit Rapi",
-    category: "Seminar",
-    alt: "Souvenir Event dan Seminar Kit Rapi"
+    image: "assets/images/mug-enamel-custom.jpg",
+    title: "Mug Enamel Custom",
+    description: "Mug enamel klasik dengan cetak logo tajam dan tahan lama",
+    category: "Mug",
+    alt: "Mug enamel klasik custom"
   },
   {
     id: 5,
-    image: "assets/images/kaos-gathering-custom.jpg",
-    title: "Apparel Komunitas",
-    description: "Kaos Gathering & Komunitas Custom",
-    category: "Apparel",
-    alt: "Kaos Gathering dan Komunitas Custom"
+    image: "assets/images/kaos-custom.jpg",
+    title: "Kaos Cotton Custom",
+    description: "Kaos cotton combed nyaman untuk gathering & komunitas",
+    category: "Kaos",
+    alt: "Kaos cotton combed custom"
   },
   {
     id: 6,
     image: "assets/images/lanyard-corporate-custom.jpg",
     title: "Lanyard Corporate",
-    description: "Lanyard & ID Card Set Perusahaan",
+    description: "Lanyard & ID card holder perusahaan dengan cetak dua sisi",
     category: "Lanyard",
-    alt: "Lanyard dan ID Card Set Perusahaan"
+    alt: "Lanyard dan ID card holder custom"
   },
   {
     id: 7,
-    image: "assets/images/mug-enamel-custom.jpg",
-    title: "Mug Enamel",
-    description: "Mug Enamel Vintage Custom",
-    category: "Mug",
-    alt: "Mug Enamel Vintage Custom"
+    image: "assets/images/notebook-custom.jpg",
+    title: "Notebook Hardcover Custom",
+    description: "Notebook hardcover A5 dengan detail sampul rapi",
+    category: "Notebook",
+    alt: "Notebook hardcover A5 custom"
   },
   {
     id: 8,
-    image: "assets/images/notebook-custom.jpg",
-    title: "Notebook Custom",
-    description: "Notebook Hardcover Custom Logo",
-    category: "Notebook",
-    alt: "Notebook Hardcover Custom Logo"
+    image: "assets/images/pulpen-custom.jpg",
+    title: "Pulpen Metal Grafir",
+    description: "Pulpen metal elegan dengan grafir logo presisi",
+    category: "Pulpen",
+    alt: "Pulpen metal grafir custom"
   },
   {
     id: 9,
-    image: "assets/images/gallery/showroom-tumbler-01.jpg",
-    title: "Rak Display Tumbler Saka",
-    description: "Koleksi berbagai model tumbler custom di showroom Saka Souvenir Malang",
-    category: "Showroom",
-    alt: "Rak display koleksi tumbler custom di showroom Saka Souvenir"
+    image: "assets/images/tumbler-led-custom.jpg",
+    title: "Tumbler LED Temperatur",
+    description: "Tumbler pintar matte black dengan indikator suhu LED",
+    category: "Tumbler",
+    alt: "Tumbler LED temperatur matte black custom"
   },
   {
     id: 10,
-    image: "assets/images/gallery/showroom-tumbler-02.jpg",
-    title: "Tumbler & Mug Custom",
-    description: "Contoh hasil cetak logo pada tumbler tutup kayu dan mug keramik",
-    category: "Showroom",
-    alt: "Contoh hasil cetak logo pada tumbler tutup kayu dan mug keramik"
+    image: "assets/images/totebag-resleting-custom.jpg",
+    title: "Tote Bag Resleting Custom",
+    description: "Tote bag kanvas gelap dengan penutup resleting metal",
+    category: "Tote Bag",
+    alt: "Tote bag kanvas dengan resleting custom"
   },
   {
     id: 11,
-    image: "assets/images/gallery/showroom-tumbler-03.jpg",
-    title: "Tumbler Egg Pastel",
-    description: "Pilihan warna tumbler egg stainless untuk souvenir acara dan kantor",
-    category: "Tumbler",
-    alt: "Pilihan warna tumbler egg stainless untuk souvenir acara dan kantor"
+    image: "assets/images/goodiebag-spunbond-custom.jpg",
+    title: "Goodie Bag Spunbond",
+    description: "Goodie bag spunbond burgundy untuk seminar & acara",
+    category: "Tote Bag",
+    alt: "Goodie bag spunbond burgundy custom"
   }
 ];
