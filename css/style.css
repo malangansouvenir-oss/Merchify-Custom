@@ -4809,6 +4809,30 @@ body:has(.hero--video) .site-header:not(.is-scrolled) #mobile-nav .nav-link.acti
   display: none;
 }
 
+.nav-mega-toggle {
+  min-width: 36px;
+  min-height: 36px;
+  justify-content: center;
+}
+
+.about-showcase__num,
+.privacy-section__num,
+.order-stepper__big-num,
+.service-editorial__num {
+  color: #8A6520;
+}
+
+.footer-links {
+  gap: 6px;
+}
+
+.footer-links a,
+.footer-social-link {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
 /* =========================================================================
    TENTANG KAMI — PRODUK KAMI EDITORIAL SHOWCASE
    ========================================================================= */
